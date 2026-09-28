@@ -7,6 +7,7 @@ package UI;
 import Model.Person;
 import Model.HomeAddress;
 import Model.LocalAddress;
+import Model.BankAccount;
 
 /**
  *
@@ -17,6 +18,7 @@ public class MainJFrame extends javax.swing.JFrame {
     private Person person;
     private HomeAddress homeAddress;
     private LocalAddress localAddress;
+    private BankAccount bankAccount;
 
     /**
      * Creates new form MainJFrame
@@ -26,12 +28,15 @@ public class MainJFrame extends javax.swing.JFrame {
         person = new Person();
         homeAddress = new HomeAddress();
         localAddress = new LocalAddress();
+        bankAccount = new BankAccount();
         btnCreatePerson.addActionListener(evt -> showPanel(new CreatePersonJPanel(person)));
         btnViewPerson.addActionListener(evt -> showPanel(new ViewPersonJPanel(person)));
         btnCreateHomeAddress.addActionListener(evt -> showPanel(new CreateHomeAddressJPanel(homeAddress)));
         btnViewHomeAddress.addActionListener(evt -> showPanel(new ViewHomeAddressJPanel(homeAddress)));
         btnCreateLocalAddress.addActionListener(evt -> showPanel(new CreateLocalAddressJPanel(localAddress)));
         btnViewLocalAddress.addActionListener(evt -> showPanel(new ViewLocalAddressJPanel(localAddress)));
+        btnCreateBankAccount.addActionListener(evt -> showPanel(new CreateBankAccountJPanel(bankAccount)));
+        btnViewBankAccount.addActionListener(evt -> showPanel(new ViewBankAccountJPanel(bankAccount)));
     }
 
     /**
