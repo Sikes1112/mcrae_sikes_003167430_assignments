@@ -4,17 +4,24 @@
  */
 package UI;
 
+import Model.Person;
+
 /**
  *
  * @author sikesmcrae
  */
 public class MainJFrame extends javax.swing.JFrame {
 
+    private Person person;
+
     /**
      * Creates new form MainJFrame
      */
     public MainJFrame() {
         initComponents();
+        person = new Person();
+        btnCreatePerson.addActionListener(evt -> showPanel(new CreatePersonJPanel(person)));
+        btnViewPerson.addActionListener(evt -> showPanel(new ViewPersonJPanel(person)));
     }
 
     /**
@@ -146,18 +153,7 @@ public class MainJFrame extends javax.swing.JFrame {
         splitPane.setLeftComponent(controlPanel);
 
         workArea.setBackground(new java.awt.Color(255, 204, 102));
-
-        javax.swing.GroupLayout workAreaLayout = new javax.swing.GroupLayout(workArea);
-        workArea.setLayout(workAreaLayout);
-        workAreaLayout.setHorizontalGroup(
-            workAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
-        );
-        workAreaLayout.setVerticalGroup(
-            workAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
-        );
-
+        workArea.setLayout(new java.awt.BorderLayout());
         splitPane.setRightComponent(workArea);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -183,6 +179,13 @@ public class MainJFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void showPanel(javax.swing.JPanel panel) {
+        workArea.removeAll();
+        workArea.add(panel, java.awt.BorderLayout.CENTER);
+        workArea.revalidate();
+        workArea.repaint();
+    }
 
     /**
      * @param args the command line arguments
