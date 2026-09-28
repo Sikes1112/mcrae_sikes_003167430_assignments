@@ -7,6 +7,9 @@ public class Person {
     private String email;
     private String phone;
     private String occupation;
+    private HomeAddress homeAddress;
+    private LocalAddress localAddress;
+    private BankAccount bankAccount;
 
     public Person() {
     }
@@ -57,5 +60,29 @@ public class Person {
 
     public void setOccupation(String occupation) {
         this.occupation = occupation;
+    }
+
+    public HomeAddress getHomeAddress() {
+        return homeAddress;
+    }
+
+    public void setHomeAddress(HomeAddress homeAddress) {
+        this.homeAddress = homeAddress;
+    }
+
+    public LocalAddress getLocalAddress() {
+        return localAddress;
+    }
+
+    public void setLocalAddress(LocalAddress localAddress) {
+        this.localAddress = localAddress;
+    }
+
+    public BankAccount getBankAccount() {
+        return bankAccount;
+    }
+
+    public void setBankAccount(BankAccount bankAccount) {
+        this.bankAccount = bankAccount;
     }
 }

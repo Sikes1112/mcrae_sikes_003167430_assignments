@@ -29,6 +29,9 @@ public class MainJFrame extends javax.swing.JFrame {
         homeAddress = new HomeAddress();
         localAddress = new LocalAddress();
         bankAccount = new BankAccount();
+        person.setHomeAddress(homeAddress);
+        person.setLocalAddress(localAddress);
+        person.setBankAccount(bankAccount);
         btnCreatePerson.addActionListener(evt -> showPanel(new CreatePersonJPanel(person)));
         btnViewPerson.addActionListener(evt -> showPanel(new ViewPersonJPanel(person)));
         btnCreateHomeAddress.addActionListener(evt -> showPanel(new CreateHomeAddressJPanel(homeAddress)));
