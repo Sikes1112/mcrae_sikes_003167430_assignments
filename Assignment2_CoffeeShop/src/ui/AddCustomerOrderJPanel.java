@@ -4,17 +4,25 @@
  */
 package ui;
 
+import javax.swing.JPanel;
+import model.Business;
+
 /**
  *
  * @author sikesmcrae
  */
 public class AddCustomerOrderJPanel extends javax.swing.JPanel {
 
+    private JPanel userProcessContainer;
+    private Business business;
+
     /**
      * Creates new form AddCustomerOrderJPanel
      */
-    public AddCustomerOrderJPanel() {
+    public AddCustomerOrderJPanel(JPanel userProcessContainer, Business business) {
         initComponents();
+        this.userProcessContainer = userProcessContainer;
+        this.business = business;
     }
 
     /**
