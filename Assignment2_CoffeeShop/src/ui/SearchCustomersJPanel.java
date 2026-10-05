@@ -50,7 +50,7 @@ public class SearchCustomersJPanel extends javax.swing.JPanel {
         }
     }
 
-    private void populateOrderHistory() {
+    public void populateOrderHistory() {
         DefaultTableModel model = (DefaultTableModel) tblOrderHistory.getModel();
         model.setRowCount(0);
 
@@ -455,7 +455,11 @@ public class SearchCustomersJPanel extends javax.swing.JPanel {
         historyButtonsPanel.setOpaque(false);
 
         btnViewOrder.setText("View Order");
-        btnViewOrder.setEnabled(false);
+        btnViewOrder.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnViewOrderActionPerformed(evt);
+            }
+        });
         historyButtonsPanel.add(btnViewOrder);
 
         btnDeleteOrder.setText("Delete Order");
@@ -593,6 +597,20 @@ public class SearchCustomersJPanel extends javax.swing.JPanel {
             populateOrderHistory();
         }
     }//GEN-LAST:event_btnDeleteOrderActionPerformed
+
+    private void btnViewOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewOrderActionPerformed
+        int selectedRow = tblOrderHistory.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select an order first.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Order order = (Order) tblOrderHistory.getValueAt(selectedRow, 0);
+        ViewOrderJPanel viewOrderJPanel = new ViewOrderJPanel(userProcessContainer, business, order);
+        userProcessContainer.add("ViewOrderJPanel", viewOrderJPanel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
+    }//GEN-LAST:event_btnViewOrderActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
         txtSearchId.setText("");

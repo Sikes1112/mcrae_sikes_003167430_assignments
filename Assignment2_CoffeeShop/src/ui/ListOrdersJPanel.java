@@ -158,6 +158,10 @@ public class ListOrdersJPanel extends javax.swing.JPanel {
         }
 
         Order order = (Order) tblOrders.getValueAt(selectedRow, 1);
+        ViewOrderJPanel viewOrderJPanel = new ViewOrderJPanel(userProcessContainer, business, order);
+        userProcessContainer.add("ViewOrderJPanel", viewOrderJPanel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
     }//GEN-LAST:event_btnViewDetailsActionPerformed
 
     private void btnDeleteOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteOrderActionPerformed
