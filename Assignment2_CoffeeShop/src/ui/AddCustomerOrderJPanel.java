@@ -4,8 +4,13 @@
  */
 package ui;
 
+import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import model.Business;
+import model.Customer;
+import model.Order;
+import model.Product;
 
 /**
  *
@@ -23,6 +28,16 @@ public class AddCustomerOrderJPanel extends javax.swing.JPanel {
         initComponents();
         this.userProcessContainer = userProcessContainer;
         this.business = business;
+        populateProductCombo();
+        clearFields();
+    }
+
+    private void populateProductCombo() {
+        cmbProduct.removeAllItems();
+        for (Product product : business.getProductCatalog().getProductList()) {
+            cmbProduct.addItem(product);
+        }
+        cmbProduct.setSelectedIndex(-1);
     }
 
     /**
@@ -33,19 +48,390 @@ public class AddCustomerOrderJPanel extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        lblTitle = new javax.swing.JLabel();
+        lblCustomerSection = new javax.swing.JLabel();
+        lblCustomerId = new javax.swing.JLabel();
+        txtCustomerId = new javax.swing.JTextField();
+        lblFirstName = new javax.swing.JLabel();
+        txtFirstName = new javax.swing.JTextField();
+        lblLastName = new javax.swing.JLabel();
+        txtLastName = new javax.swing.JTextField();
+        lblContact = new javax.swing.JLabel();
+        txtContact = new javax.swing.JTextField();
+        lblOrderSection = new javax.swing.JLabel();
+        lblOrderId = new javax.swing.JLabel();
+        txtOrderId = new javax.swing.JTextField();
+        lblOrderDateTime = new javax.swing.JLabel();
+        txtOrderDateTime = new javax.swing.JTextField();
+        lblOrderType = new javax.swing.JLabel();
+        cmbOrderType = new javax.swing.JComboBox<>();
+        lblPaymentMethod = new javax.swing.JLabel();
+        cmbPaymentMethod = new javax.swing.JComboBox<>();
+        lblOrderStatus = new javax.swing.JLabel();
+        cmbOrderStatus = new javax.swing.JComboBox<>();
+        lblProduct = new javax.swing.JLabel();
+        cmbProduct = new javax.swing.JComboBox<>();
+        buttonPanel = new javax.swing.JPanel();
+        btnBack = new javax.swing.JButton();
+        btnAddCustomerOrder = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(255, 255, 255));
+        setLayout(new java.awt.GridBagLayout());
+
+        lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        lblTitle.setText("Add Customer + Order");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(25, 30, 18, 30);
+        add(lblTitle, gridBagConstraints);
+
+        lblCustomerSection.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        lblCustomerSection.setText("Customer Information");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 30, 10, 30);
+        add(lblCustomerSection, gridBagConstraints);
+
+        lblCustomerId.setText("Customer ID");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 10);
+        add(lblCustomerId, gridBagConstraints);
+
+        txtCustomerId.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 25);
+        add(txtCustomerId, gridBagConstraints);
+
+        lblFirstName.setText("First Name");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 10);
+        add(lblFirstName, gridBagConstraints);
+
+        txtFirstName.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 30);
+        add(txtFirstName, gridBagConstraints);
+
+        lblLastName.setText("Last Name");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 10);
+        add(lblLastName, gridBagConstraints);
+
+        txtLastName.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 25);
+        add(txtLastName, gridBagConstraints);
+
+        lblContact.setText("Contact");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 10);
+        add(lblContact, gridBagConstraints);
+
+        txtContact.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 30);
+        add(txtContact, gridBagConstraints);
+
+        lblOrderSection.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        lblOrderSection.setText("Order Information");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 30, 10, 30);
+        add(lblOrderSection, gridBagConstraints);
+
+        lblOrderId.setText("Order ID");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 10);
+        add(lblOrderId, gridBagConstraints);
+
+        txtOrderId.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 25);
+        add(txtOrderId, gridBagConstraints);
+
+        lblOrderDateTime.setText("Order Date/Time");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 10);
+        add(lblOrderDateTime, gridBagConstraints);
+
+        txtOrderDateTime.setColumns(12);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 30);
+        add(txtOrderDateTime, gridBagConstraints);
+
+        lblOrderType.setText("Order Type");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 10);
+        add(lblOrderType, gridBagConstraints);
+
+        cmbOrderType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Dine-in", "Takeout", "Pickup" }));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 25);
+        add(cmbOrderType, gridBagConstraints);
+
+        lblPaymentMethod.setText("Payment Method");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 10);
+        add(lblPaymentMethod, gridBagConstraints);
+
+        cmbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Card", "Mobile" }));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 30);
+        add(cmbPaymentMethod, gridBagConstraints);
+
+        lblOrderStatus.setText("Order Status");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 10);
+        add(lblOrderStatus, gridBagConstraints);
+
+        cmbOrderStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pending", "Preparing", "Ready", "Completed" }));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 25);
+        add(cmbOrderStatus, gridBagConstraints);
+
+        lblProduct.setText("Product");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 10);
+        add(lblProduct, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 30);
+        add(cmbProduct, gridBagConstraints);
+
+        buttonPanel.setOpaque(false);
+
+        btnBack.setText("Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(btnBack);
+
+        btnAddCustomerOrder.setText("Add Customer + Order");
+        btnAddCustomerOrder.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddCustomerOrderActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(btnAddCustomerOrder);
+
+        btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(btnClear);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTH;
+        gridBagConstraints.insets = new java.awt.Insets(20, 30, 25, 30);
+        add(buttonPanel, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnAddCustomerOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCustomerOrderActionPerformed
+        if (txtCustomerId.getText().isBlank()
+                || txtFirstName.getText().isBlank()
+                || txtLastName.getText().isBlank()
+                || txtContact.getText().isBlank()
+                || txtOrderId.getText().isBlank()
+                || txtOrderDateTime.getText().isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are required.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (cmbOrderType.getSelectedItem() == null
+                || cmbPaymentMethod.getSelectedItem() == null
+                || cmbOrderStatus.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "All fields are required.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (cmbProduct.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "Please select a product.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int customerId;
+        int orderId;
+
+        try {
+            customerId = Integer.parseInt(txtCustomerId.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid Customer ID.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            orderId = Integer.parseInt(txtOrderId.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid Order ID.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Product selectedProduct = (Product) cmbProduct.getSelectedItem();
+
+        Customer customer = business.getCustomerDirectory().addCustomer();
+        customer.setCustomerId(customerId);
+        customer.setFirstName(txtFirstName.getText().trim());
+        customer.setLastName(txtLastName.getText().trim());
+        customer.setContact(txtContact.getText().trim());
+
+        Order order = business.getOrderDirectory().addOrder();
+        order.setOrderId(orderId);
+        order.setOrderDateTime(txtOrderDateTime.getText().trim());
+        order.setOrderType((String) cmbOrderType.getSelectedItem());
+        order.setPaymentMethod((String) cmbPaymentMethod.getSelectedItem());
+        order.setOrderStatus((String) cmbOrderStatus.getSelectedItem());
+        order.setCustomer(customer);
+        order.setProduct(selectedProduct);
+
+        JOptionPane.showMessageDialog(this, "Customer and order successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
+        clearFields();
+    }//GEN-LAST:event_btnAddCustomerOrderActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        clearFields();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        userProcessContainer.remove(this);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.previous(userProcessContainer);
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void clearFields() {
+        txtCustomerId.setText("");
+        txtFirstName.setText("");
+        txtLastName.setText("");
+        txtContact.setText("");
+        txtOrderId.setText("");
+        txtOrderDateTime.setText("");
+        cmbOrderType.setSelectedIndex(-1);
+        cmbPaymentMethod.setSelectedIndex(-1);
+        cmbOrderStatus.setSelectedIndex(-1);
+        cmbProduct.setSelectedIndex(-1);
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddCustomerOrder;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JPanel buttonPanel;
+    private javax.swing.JComboBox<String> cmbOrderStatus;
+    private javax.swing.JComboBox<String> cmbOrderType;
+    private javax.swing.JComboBox<String> cmbPaymentMethod;
+    private javax.swing.JComboBox<Product> cmbProduct;
+    private javax.swing.JLabel lblContact;
+    private javax.swing.JLabel lblCustomerId;
+    private javax.swing.JLabel lblCustomerSection;
+    private javax.swing.JLabel lblFirstName;
+    private javax.swing.JLabel lblLastName;
+    private javax.swing.JLabel lblOrderDateTime;
+    private javax.swing.JLabel lblOrderId;
+    private javax.swing.JLabel lblOrderSection;
+    private javax.swing.JLabel lblOrderStatus;
+    private javax.swing.JLabel lblOrderType;
+    private javax.swing.JLabel lblPaymentMethod;
+    private javax.swing.JLabel lblProduct;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTextField txtContact;
+    private javax.swing.JTextField txtCustomerId;
+    private javax.swing.JTextField txtFirstName;
+    private javax.swing.JTextField txtLastName;
+    private javax.swing.JTextField txtOrderDateTime;
+    private javax.swing.JTextField txtOrderId;
     // End of variables declaration//GEN-END:variables
 }
