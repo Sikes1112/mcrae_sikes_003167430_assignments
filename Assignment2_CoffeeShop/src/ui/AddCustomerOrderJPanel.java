@@ -32,7 +32,7 @@ public class AddCustomerOrderJPanel extends javax.swing.JPanel {
         clearFields();
     }
 
-    private void populateProductCombo() {
+    public void populateProductCombo() {
         cmbProduct.removeAllItems();
         for (Product product : business.getProductCatalog().getProductList()) {
             cmbProduct.addItem(product);

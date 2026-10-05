@@ -412,6 +412,14 @@ public class ManageProductsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        java.awt.Component[] components = userProcessContainer.getComponents();
+        for (int i = 1; i < components.length; i++) {
+            if (components[i] == this && components[i - 1] instanceof AddCustomerOrderJPanel) {
+                ((AddCustomerOrderJPanel) components[i - 1]).populateProductCombo();
+                break;
+            }
+        }
+
         userProcessContainer.remove(this);
         CardLayout layout = (CardLayout) userProcessContainer.getLayout();
         layout.previous(userProcessContainer);

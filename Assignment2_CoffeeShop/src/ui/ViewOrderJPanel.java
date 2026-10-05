@@ -38,8 +38,24 @@ public class ViewOrderJPanel extends javax.swing.JPanel {
 
     private void populateProductCombo() {
         cmbProduct.removeAllItems();
+        Product orderProduct = order.getProduct();
+        boolean orderProductFound = false;
+
         for (Product product : business.getProductCatalog().getProductList()) {
             cmbProduct.addItem(product);
+            if (product == orderProduct) {
+                orderProductFound = true;
+            }
+        }
+
+        if (orderProduct != null && !orderProductFound) {
+            cmbProduct.addItem(orderProduct);
+        }
+
+        if (orderProduct == null) {
+            cmbProduct.setSelectedIndex(-1);
+        } else {
+            cmbProduct.setSelectedItem(orderProduct);
         }
     }
 
