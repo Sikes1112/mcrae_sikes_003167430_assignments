@@ -34,7 +34,10 @@ public class StudentProfile extends Profile {
     }
 
     public void setNuid(String nuid) {
-        this.nuid = nuid;
+        if (nuid == null || nuid.trim().isEmpty()) {
+            throw new IllegalArgumentException("NUID is required.");
+        }
+        this.nuid = nuid.trim();
     }
 
 }

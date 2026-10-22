@@ -74,6 +74,28 @@ public class UserAccountDirectory {
          return findUserAccountByUsername(username) != null;
      }
 
+     public UserAccount findUserAccountForProfile(Profile profile) {
+         for (UserAccount account : useraccountlist) {
+             if (account.getAssociatedPersonProfile() == profile) {
+                 return account;
+             }
+         }
+         return null;
+     }
+
+     public int removeUserAccountsForProfile(Profile profile) {
+         int removed = 0;
+         for (int index = useraccountlist.size() - 1; index >= 0; index--) {
+             UserAccount account = useraccountlist.get(index);
+             if (account.getAssociatedPersonProfile() == profile) {
+                 account.setActive(false);
+                 useraccountlist.remove(index);
+                 removed++;
+             }
+         }
+         return removed;
+     }
+
      public ArrayList<UserAccount> getUserAccountList()
      {
          return useraccountlist;

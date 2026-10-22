@@ -13,6 +13,7 @@ package UserInterface.WorkAreas.AdminRole;
 import Business.Business;
 import UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp.ManageUserAccountsJPanel;
 import UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp.ManagePersonsJPanel;
+import UserInterface.WorkAreas.AdminRole.ManageStudentWorkResp.ManageStudentsJPanel;
 
 import javax.swing.JPanel;
 
@@ -180,7 +181,11 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
-        // TODO add your handling code here:
+        ManageStudentsJPanel studentsPanel = new ManageStudentsJPanel(
+                business, CardSequencePanel);
+        CardSequencePanel.add("Manage Students", studentsPanel);
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(
+                CardSequencePanel);
 
     }//GEN-LAST:event_jButton8ActionPerformed
 

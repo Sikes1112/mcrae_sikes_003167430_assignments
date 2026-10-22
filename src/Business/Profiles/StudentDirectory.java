@@ -42,6 +42,37 @@ public class StudentDirectory {
             return null; //not found after going through the whole list
          }
 
+    public StudentProfile findStudentByNuid(String nuid) {
+        if (nuid == null) {
+            return null;
+        }
+        for (StudentProfile student : studentlist) {
+            if (student.getNuid() != null
+                    && student.getNuid().equalsIgnoreCase(nuid.trim())) {
+                return student;
+            }
+        }
+        return null;
+    }
+
+    public void assignNuid(StudentProfile student, String nuid) {
+        if (student == null || !studentlist.contains(student)) {
+            throw new IllegalArgumentException("Select a valid student.");
+        }
+        if (student.getNuid() != null) {
+            throw new IllegalArgumentException(
+                    "This student already has an NUID.");
+        }
+        if (findStudentByNuid(nuid) != null) {
+            throw new IllegalArgumentException("NUID is already assigned.");
+        }
+        student.setNuid(nuid);
+    }
+
+    public boolean removeStudentProfile(StudentProfile student) {
+        return studentlist.remove(student);
+    }
+
     public ArrayList<StudentProfile> getStudentList() {
         return studentlist;
     }
