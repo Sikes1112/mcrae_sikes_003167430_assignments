@@ -9,7 +9,10 @@ import Business.Business;
 import Business.UserAccounts.UserAccount;
 import Business.UserAccounts.UserAccountDirectory;
 
-
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 
@@ -25,42 +28,79 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
     JPanel CardSequencePanel;
     Business business;
     UserAccount selecteduseraccount;
+    private JButton CreateAccountButton;
+    private JButton DeleteAccountButton;
+    private final DateTimeFormatter timestampFormat =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
 
     public ManageUserAccountsJPanel(Business bz, JPanel jp) {
         CardSequencePanel = jp;
         this.business = bz;
         initComponents();
+        configureAccountManager();
         refreshTable();
 
     }
 
     public void refreshTable() {
-
-//clear supplier table
-        int rc = UserAccountTable.getRowCount();
-        int i;
-        for (i = rc - 1; i >= 0; i--) {
-            ((DefaultTableModel) UserAccountTable.getModel()).removeRow(i);
-        }
-
-
-
+        DefaultTableModel model =
+                (DefaultTableModel) UserAccountTable.getModel();
+        model.setRowCount(0);
         UserAccountDirectory uad = business.getUserAccountDirectory();
 
-       
-
         for (UserAccount ua : uad.getUserAccountList()) {
-
-            Object[] row = new Object[5];
+            Object[] row = new Object[4];
             row[0] = ua;
- //           row[1] = ua.getStatus(); //complete this..
- //           row[2] = ua.getLastUpdated()
- //           row[3] = 
-
-            ((DefaultTableModel) UserAccountTable.getModel()).addRow(row);
+            row[1] = ua.getRole();
+            row[2] = formatTimestamp(ua.getLastLoginAt(), "Never");
+            row[3] = formatTimestamp(ua.getLastUpdatedAt(), "Never");
+            model.addRow(row);
         }
+        selecteduseraccount = null;
+        UserAccountTable.clearSelection();
+    }
 
+    private void configureAccountManager() {
+        UserAccountTable.setModel(new DefaultTableModel(
+                new Object[][]{},
+                new String[]{"Username", "Role", "Last Activity",
+                    "Last Updated"}) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+
+        Next.setText("Edit Selected");
+        Next.setBounds(430, 300, 150, 32);
+
+        CreateAccountButton = new JButton("Create Account");
+        CreateAccountButton.setBounds(270, 300, 145, 32);
+        CreateAccountButton.addActionListener(
+                new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                openAccountEditor(null);
+            }
+        });
+        add(CreateAccountButton);
+
+        DeleteAccountButton = new JButton("Delete Selected");
+        DeleteAccountButton.setBounds(120, 300, 135, 32);
+        DeleteAccountButton.addActionListener(
+                new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deleteSelectedAccount();
+            }
+        });
+        add(DeleteAccountButton);
+    }
+
+    private String formatTimestamp(LocalDateTime timestamp,
+            String emptyValue) {
+        return timestamp == null ? emptyValue : timestamp.format(timestampFormat);
     }
 
     
@@ -134,24 +174,22 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
-        // TODO add your handling code here:
         CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
- //       ((java.awt.CardLayout)CardSequencePanel.getLayout()).show(CardSequencePanel, "IdentifyEventTypes");
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).previous(
+                CardSequencePanel);
 
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
-        // TODO add your handling code here:
-        if(selecteduseraccount==null) return;
-        AdminUserAccount mppd = new AdminUserAccount(selecteduseraccount, CardSequencePanel);
-        CardSequencePanel.add(mppd);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (selecteduseraccount == null) {
+            showSelectionWarning();
+            return;
+        }
+        openAccountEditor(selecteduseraccount);
 
     }//GEN-LAST:event_NextActionPerformed
 
     private void UserAccountTableMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserAccountTableMousePressed
-        // Extracts the row (uaser account) in the table that is selected by the user
         int size = UserAccountTable.getRowCount();
         int selectedrow = UserAccountTable.getSelectionModel().getLeadSelectionIndex();
 
@@ -161,11 +199,43 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         selecteduseraccount = (UserAccount) UserAccountTable.getValueAt(selectedrow, 0);
         if (selecteduseraccount == null) {
             return;
-        
-        
-            
+        }
     }//GEN-LAST:event_UserAccountTableMousePressed
-    
+
+    private void openAccountEditor(UserAccount account) {
+        AdminUserAccount editor = new AdminUserAccount(business, account,
+                CardSequencePanel, this);
+        CardSequencePanel.add(account == null
+                ? "Create Account" : "Update Account", editor);
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(
+                CardSequencePanel);
+    }
+
+    private void deleteSelectedAccount() {
+        if (selecteduseraccount == null) {
+            showSelectionWarning();
+            return;
+        }
+        int response = JOptionPane.showConfirmDialog(this,
+                "Delete account '" + selecteduseraccount.getUserLoginName()
+                + "'?",
+                "Confirm Account Deletion", JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (response != JOptionPane.YES_OPTION) {
+            return;
+        }
+        business.getUserAccountDirectory()
+                .deleteUserAccount(selecteduseraccount);
+        refreshTable();
+        JOptionPane.showMessageDialog(this,
+                "User account deleted successfully.",
+                "Account Deleted", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void showSelectionWarning() {
+        JOptionPane.showMessageDialog(this,
+                "Select a user account first.",
+                "Account Selection Required", JOptionPane.WARNING_MESSAGE);
     }
     
 
