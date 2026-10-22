@@ -23,8 +23,11 @@ public class UserAccount {
     private LocalDateTime lastUpdatedAt;
 
     public UserAccount(Profile profile, String un, String pw) {
-        username = un;
-        password = pw;
+        if (profile == null) {
+            throw new IllegalArgumentException("Profile is required.");
+        }
+        username = requireValue(un, "Username");
+        password = requireValue(pw, "Password");
         this.profile = profile;
         active = true;
         createdAt = LocalDateTime.now();
@@ -40,13 +43,19 @@ public class UserAccount {
     }
 
     public void setUserLoginName(String username) {
-        this.username = username;
-        markUpdated();
+        String updatedUsername = requireValue(username, "Username");
+        if (!this.username.equals(updatedUsername)) {
+            this.username = updatedUsername;
+            markUpdated();
+        }
     }
 
     public void setPassword(String password) {
-        this.password = password;
-        markUpdated();
+        String updatedPassword = requireValue(password, "Password");
+        if (!this.password.equals(updatedPassword)) {
+            this.password = updatedPassword;
+            markUpdated();
+        }
     }
 
     public boolean isActive() {
@@ -54,8 +63,10 @@ public class UserAccount {
     }
 
     public void setActive(boolean active) {
-        this.active = active;
-        markUpdated();
+        if (this.active != active) {
+            this.active = active;
+            markUpdated();
+        }
     }
 
     public LocalDateTime getCreatedAt() {
@@ -89,8 +100,26 @@ public class UserAccount {
             return profile;
         }
 
+        public void setAssociatedPersonProfile(Profile profile) {
+            if (profile == null) {
+                throw new IllegalArgumentException("Profile is required.");
+            }
+            if (this.profile != profile) {
+                this.profile = profile;
+                markUpdated();
+            }
+        }
+
         private void markUpdated() {
             lastUpdatedAt = LocalDateTime.now();
+        }
+
+        private String requireValue(String value, String fieldName) {
+            if (value == null || value.trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                        fieldName + " is required.");
+            }
+            return value.trim();
         }
 
     @Override
