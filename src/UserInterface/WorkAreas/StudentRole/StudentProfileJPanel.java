@@ -90,12 +90,9 @@ public class StudentProfileJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
-        StudentWorkAreaJPanel workArea = new StudentWorkAreaJPanel(
-                business, student, cardSequencePanel);
-        cardSequencePanel.removeAll();
-        cardSequencePanel.add("Student", workArea);
-        cardSequencePanel.revalidate();
-        cardSequencePanel.repaint();
+        cardSequencePanel.remove(this);
+        ((java.awt.CardLayout) cardSequencePanel.getLayout()).previous(
+                cardSequencePanel);
     }//GEN-LAST:event_backButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

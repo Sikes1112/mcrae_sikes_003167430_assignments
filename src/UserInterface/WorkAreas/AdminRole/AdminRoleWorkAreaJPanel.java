@@ -173,7 +173,7 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
 
         ManageUserAccountsJPanel aos = new ManageUserAccountsJPanel(business, CardSequencePanel);
 
-        CardSequencePanel.add("ManageVulns", aos);
+        CardSequencePanel.add("Manage User Accounts", aos);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
 
     }//GEN-LAST:event_jButton4IdentifyResourceAssetsActionPerformed

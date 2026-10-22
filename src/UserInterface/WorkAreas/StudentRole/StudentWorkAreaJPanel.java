@@ -178,10 +178,9 @@ public class StudentWorkAreaJPanel extends javax.swing.JPanel {
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
         StudentProfileJPanel profilePanel = new StudentProfileJPanel(
                 business, student, CardSequencePanel);
-        CardSequencePanel.removeAll();
         CardSequencePanel.add("Student Profile", profilePanel);
-        CardSequencePanel.revalidate();
-        CardSequencePanel.repaint();
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(
+                CardSequencePanel);
 
 }//GEN-LAST:event_jButton9ActionPerformed
 
@@ -199,8 +198,8 @@ public class StudentWorkAreaJPanel extends javax.swing.JPanel {
 
     private void showPlaceholder(String featureName) {
         JOptionPane.showMessageDialog(this,
-                featureName + " will be available in a later assignment batch.",
-                "Feature Placeholder", JOptionPane.INFORMATION_MESSAGE);
+                featureName + " is not included in this assignment.",
+                "Feature Not Required", JOptionPane.INFORMATION_MESSAGE);
     }
 
 

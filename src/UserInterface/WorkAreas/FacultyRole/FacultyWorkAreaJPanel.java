@@ -166,8 +166,8 @@ public class FacultyWorkAreaJPanel extends javax.swing.JPanel {
 
     private void showPlaceholder(String featureName) {
         JOptionPane.showMessageDialog(this,
-                featureName + " will be available in a later assignment batch.",
-                "Feature Placeholder", JOptionPane.INFORMATION_MESSAGE);
+                featureName + " is not included in this assignment.",
+                "Feature Not Required", JOptionPane.INFORMATION_MESSAGE);
     }
 
 

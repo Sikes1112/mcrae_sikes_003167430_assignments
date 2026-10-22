@@ -191,7 +191,7 @@ public class AdminUserAccount extends javax.swing.JPanel {
         add(jLabel2);
         jLabel2.setBounds(21, 20, 550, 29);
 
-        Back1.setText("<< Back");
+        Back1.setText("Cancel");
         Back1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 Back1ActionPerformed(evt);

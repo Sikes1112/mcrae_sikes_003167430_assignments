@@ -18,7 +18,7 @@
   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout"><Property name="useNullLayout" type="boolean" value="true"/></Layout>
   <SubComponents>
     <Component class="javax.swing.JButton" name="Back">
-      <Properties><Property name="text" type="java.lang.String" value="&lt;&lt; Back"/></Properties>
+      <Properties><Property name="text" type="java.lang.String" value="Cancel"/></Properties>
       <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BackActionPerformed"/></Events>
       <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription"><AbsoluteConstraints x="30" y="330" width="90" height="32"/></Constraint></Constraints>
     </Component>
