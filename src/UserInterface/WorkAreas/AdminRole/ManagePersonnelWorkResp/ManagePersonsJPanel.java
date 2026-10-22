@@ -17,7 +17,17 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         this.business = business;
         this.CardSequencePanel = cardSequencePanel;
         initComponents();
+        improveTableLayout();
         refreshTable();
+    }
+
+    private void improveTableLayout() {
+        jScrollPane1.setBounds(30, 80, 720, 180);
+        RegisterEmployeeButton.setBounds(580, 300, 170, 32);
+        EmployeeTable.getColumnModel().getColumn(0).setPreferredWidth(160);
+        EmployeeTable.getColumnModel().getColumn(1).setPreferredWidth(130);
+        EmployeeTable.getColumnModel().getColumn(2).setPreferredWidth(270);
+        EmployeeTable.getColumnModel().getColumn(3).setPreferredWidth(140);
     }
 
     public final void refreshTable() {

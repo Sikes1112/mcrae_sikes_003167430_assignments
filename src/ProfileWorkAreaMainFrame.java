@@ -35,7 +35,10 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     public ProfileWorkAreaMainFrame() {
         initComponents();
         business = ConfigureABusiness.initialize();
-        
+        setTitle("INFO 5100 Profile Work Area");
+        setMinimumSize(new java.awt.Dimension(900, 550));
+        setSize(1000, 600);
+        setLocationRelativeTo(null);
 
     }
 

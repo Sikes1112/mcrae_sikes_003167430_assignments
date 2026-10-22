@@ -71,9 +71,19 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
                 return false;
             }
         });
+        jScrollPane1.setBounds(30, 110, 720, 160);
+        UserAccountTable.getColumnModel().getColumn(0)
+                .setPreferredWidth(130);
+        UserAccountTable.getColumnModel().getColumn(1)
+                .setPreferredWidth(100);
+        UserAccountTable.getColumnModel().getColumn(2)
+                .setPreferredWidth(220);
+        UserAccountTable.getColumnModel().getColumn(3)
+                .setPreferredWidth(220);
 
         Next.setText("Edit Selected");
         Next.setBounds(430, 300, 150, 32);
+        Back.setBounds(30, 300, 100, 32);
 
         CreateAccountButton = new JButton("Create Account");
         CreateAccountButton.setBounds(270, 300, 145, 32);

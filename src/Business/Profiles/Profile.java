@@ -23,6 +23,11 @@ public abstract class Profile {
     public Person getPerson(){
         return person;
     }
+
+    @Override
+    public String toString() {
+        return person == null ? "" : person.toString();
+    }
      
 
         public boolean isMatch(String id) {
