@@ -14,11 +14,11 @@ import java.util.ArrayList;
  * @author kal bugrara
  */
 public class UserAccountDirectory {
-    
+
       ArrayList<UserAccount> useraccountlist ;
-    
+
       public UserAccountDirectory (){
-          
+
        useraccountlist = new ArrayList();
 
     }
@@ -45,11 +45,26 @@ public class UserAccountDirectory {
         for (UserAccount ua : useraccountlist) {
 
             if (ua.IsValidUser(un, pw)) {
+                ua.recordLogin();
                 return ua;
             }
         }
             return null; //not found after going through the whole list
-         }   
+         }
+
+     public UserAccount findUserAccountByUsername(String username) {
+         for (UserAccount ua : useraccountlist) {
+             if (ua.getUserLoginName().equalsIgnoreCase(username)) {
+                 return ua;
+             }
+         }
+         return null;
+     }
+
+     public boolean isUsernameTaken(String username) {
+         return findUserAccountByUsername(username) != null;
+     }
+
      public ArrayList<UserAccount> getUserAccountList()
      {
          return useraccountlist;

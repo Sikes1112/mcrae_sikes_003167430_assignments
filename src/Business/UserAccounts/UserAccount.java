@@ -6,23 +6,29 @@
 package Business.UserAccounts;
 
 import Business.Profiles.Profile;
-
-
+import java.time.LocalDateTime;
 
 /**
  *
  * @author kal bugrara
  */
 public class UserAccount {
-    
-    Profile profile;
-    String username;
-    String password;
-    
-    public UserAccount (Profile profile, String un, String pw){
+
+    private Profile profile;
+    private String username;
+    private String password;
+    private boolean active;
+    private LocalDateTime createdAt;
+    private LocalDateTime lastLoginAt;
+    private LocalDateTime lastUpdatedAt;
+
+    public UserAccount(Profile profile, String un, String pw) {
         username = un;
-         password = pw;
-         this.profile = profile;
+        password = pw;
+        this.profile = profile;
+        active = true;
+        createdAt = LocalDateTime.now();
+        lastUpdatedAt = createdAt;
 
     }
 
@@ -33,29 +39,65 @@ public class UserAccount {
         return username;
     }
 
+    public void setUserLoginName(String username) {
+        this.username = username;
+        markUpdated();
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+        markUpdated();
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+        markUpdated();
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getLastLoginAt() {
+        return lastLoginAt;
+    }
+
+    public LocalDateTime getLastUpdatedAt() {
+        return lastUpdatedAt;
+    }
+
         public boolean isMatch(String id){
         if(getPersonId().equals(id)) return true;
         return false;
     }
         public boolean IsValidUser(String un, String pw){
-        
-            if (username.equalsIgnoreCase(un) && password.equals(pw)) return true;
-            else return false;
-        
+            return active && username.equalsIgnoreCase(un) && password.equals(pw);
+        }
+
+        public void recordLogin() {
+            lastLoginAt = LocalDateTime.now();
         }
         public String getRole(){
             return profile.getRole();
         }
-        
+
         public Profile getAssociatedPersonProfile(){
             return profile;
         }
-        
+
+        private void markUpdated() {
+            lastUpdatedAt = LocalDateTime.now();
+        }
+
     @Override
         public String toString(){
-            
+
             return getUserLoginName();
         }
-        
+
 }
 
