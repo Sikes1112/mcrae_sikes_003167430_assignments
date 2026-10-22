@@ -25,7 +25,16 @@ public class UserAccountDirectory {
 
     public UserAccount newUserAccount(Profile p, String un, String pw) {
 
-        UserAccount ua = new UserAccount (p,  un,  pw);
+        if (p == null || un == null || un.trim().isEmpty()
+                || pw == null || pw.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Profile, username, and password are required.");
+        }
+        if (isUsernameTaken(un.trim())) {
+            throw new IllegalArgumentException("Username is already in use.");
+        }
+
+        UserAccount ua = new UserAccount(p, un.trim(), pw);
         useraccountlist.add(ua);
         return ua;
     }
