@@ -13,7 +13,7 @@ import Business.Person.Person;
  */
 public class StudentProfile extends Profile {
 
-    Person person;
+    private String nuid;
 //    Transcript transcript;
     //   EmploymentHistroy employmenthistory;
 
@@ -29,8 +29,12 @@ public class StudentProfile extends Profile {
         return "Student";
     }
 
-    public boolean isMatch(String id) {
-        return person.getPersonId().equals(id);
+    public String getNuid() {
+        return nuid;
+    }
+
+    public void setNuid(String nuid) {
+        this.nuid = nuid;
     }
 
 }
