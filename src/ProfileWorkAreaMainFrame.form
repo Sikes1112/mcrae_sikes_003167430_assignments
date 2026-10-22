@@ -98,7 +98,7 @@
                 <Property name="text" type="java.lang.String" value="admin"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="PasswordTextField">
+            <Component class="javax.swing.JPasswordField" name="PasswordTextField">
               <Properties>
                 <Property name="text" type="java.lang.String" value="****"/>
               </Properties>
