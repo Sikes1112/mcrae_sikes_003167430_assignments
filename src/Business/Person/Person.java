@@ -11,15 +11,49 @@ package Business.Person;
  */
 public class Person {
 
-    String id;
+    private String id;
+    private String email;
+    private String phoneNumber;
 
     public Person(String id) {
+        setPersonId(id);
+    }
 
-        this.id = id;
+    public Person(String id, String email, String phoneNumber) {
+        setPersonId(id);
+        setEmail(email);
+        setPhoneNumber(phoneNumber);
     }
 
     public String getPersonId() {
         return id;
+    }
+
+    public void setPersonId(String id) {
+        this.id = requireValue(id, "Name");
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = requireValue(email, "Email");
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = requireValue(phoneNumber, "Phone number");
+    }
+
+    private String requireValue(String value, String fieldName) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " is required.");
+        }
+        return value.trim();
     }
 
     public boolean isMatch(String id) {

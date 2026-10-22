@@ -85,7 +85,7 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
         jButton10.setBackground(new java.awt.Color(102, 153, 255));
         jButton10.setFont(getFont());
         jButton10.setForeground(new java.awt.Color(255, 255, 255));
-        jButton10.setText("Register  Persons (HR)");
+        jButton10.setText("Manage Employees");
         jButton10.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton10.setMaximumSize(new java.awt.Dimension(200, 40));
         jButton10.setMinimumSize(new java.awt.Dimension(20, 20));

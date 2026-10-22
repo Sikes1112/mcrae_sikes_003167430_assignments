@@ -13,13 +13,30 @@ import Business.Person.Person;
  */
 public class EmployeeProfile extends Profile {
 
-
+    private String employeeId;
 
     public EmployeeProfile(Person p) {
 
-        super(p); 
+        super(p);
 
     }
+
+    public EmployeeProfile(Person p, String employeeId) {
+        super(p);
+        setEmployeeId(employeeId);
+    }
+
+    public String getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(String employeeId) {
+        if (employeeId == null || employeeId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Employee ID is required.");
+        }
+        this.employeeId = employeeId.trim();
+    }
+
     @Override
     public String getRole(){
         return  "Admin";

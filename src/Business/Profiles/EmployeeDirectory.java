@@ -33,6 +33,16 @@ public class EmployeeDirectory {
         return sp;
     }
 
+    public EmployeeProfile newEmployeeProfile(Person person, String employeeId) {
+        if (findEmployeeByEmployeeId(employeeId) != null) {
+            throw new IllegalArgumentException("Employee ID is already registered.");
+        }
+
+        EmployeeProfile employee = new EmployeeProfile(person, employeeId);
+        employeelist.add(employee);
+        return employee;
+    }
+
     public EmployeeProfile findEmployee(String id) {
 
         for (EmployeeProfile sp : employeelist) {
@@ -43,5 +53,23 @@ public class EmployeeDirectory {
         }
             return null; //not found after going through the whole list
          }
-    
+
+    public EmployeeProfile findEmployeeByEmployeeId(String employeeId) {
+        if (employeeId == null) {
+            return null;
+        }
+        for (EmployeeProfile employee : employeelist) {
+            if (employee.getEmployeeId() != null
+                    && employee.getEmployeeId().equalsIgnoreCase(
+                            employeeId.trim())) {
+                return employee;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<EmployeeProfile> getEmployeeList() {
+        return employeelist;
+    }
+
 }

@@ -28,6 +28,16 @@ public class PersonDirectory {
         return p;
     }
 
+    public Person newPerson(String id, String email, String phoneNumber) {
+        if (findPersonByEmail(email) != null) {
+            throw new IllegalArgumentException("Email is already registered.");
+        }
+
+        Person p = new Person(id, email, phoneNumber);
+        personlist.add(p);
+        return p;
+    }
+
     public Person findPerson(String id) {
 
         for (Person p : personlist) {
@@ -41,6 +51,23 @@ public class PersonDirectory {
 
     public ArrayList<Person> getPersonList() {
         return personlist;
+    }
+
+    public Person findPersonByEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        for (Person person : personlist) {
+            if (person.getEmail() != null
+                    && person.getEmail().equalsIgnoreCase(email.trim())) {
+                return person;
+            }
+        }
+        return null;
+    }
+
+    public boolean removePerson(Person person) {
+        return personlist.remove(person);
     }
 
 }

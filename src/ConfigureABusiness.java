@@ -31,7 +31,8 @@ class ConfigureABusiness {
 // Create Persons
       PersonDirectory persondirectory = business.getPersonDirectory();
 // person representing sales organization
-        Person person001 = persondirectory.newPerson("John Smith");
+        Person person001 = persondirectory.newPerson("John Smith",
+                "john.smith@university.edu", "617-555-0100");
         Person person002 = persondirectory.newPerson("Gina Montana");
         Person person003 = persondirectory.newPerson("Adam Rollen");
         Person person004 = persondirectory.newPerson("Sarah Wilson");
@@ -44,7 +45,8 @@ class ConfigureABusiness {
 
 // Create Admins to manage the business
         EmployeeDirectory employeedirectory = business.getEmployeeDirectory();
-        EmployeeProfile employeeprofile0 = employeedirectory.newEmployeeProfile(person001);
+        EmployeeProfile employeeprofile0 = employeedirectory
+                .newEmployeeProfile(person001, "EMP-001");
 
         StudentDirectory studentdirectory = business.getStudentDirectory();
         StudentProfile studentprofile0 = studentdirectory.newStudentProfile(person003);
