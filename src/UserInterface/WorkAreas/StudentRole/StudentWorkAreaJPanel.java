@@ -12,6 +12,7 @@ package UserInterface.WorkAreas.StudentRole;
 
 import Business.Business;
 import Business.Profiles.StudentProfile;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -75,7 +76,7 @@ public class StudentWorkAreaJPanel extends javax.swing.JPanel {
         jButton9.setBackground(new java.awt.Color(102, 153, 255));
         jButton9.setFont(getFont());
         jButton9.setForeground(new java.awt.Color(255, 255, 255));
-        jButton9.setText("Manage Profile");
+        jButton9.setText("My Profile");
         jButton9.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton9.setMaximumSize(new java.awt.Dimension(200, 40));
         jButton9.setMinimumSize(new java.awt.Dimension(20, 20));
@@ -170,32 +171,37 @@ public class StudentWorkAreaJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton4IdentifyResourceAssetsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4IdentifyResourceAssetsActionPerformed
-        
+        showPlaceholder("Course Work");
 
     }//GEN-LAST:event_jButton4IdentifyResourceAssetsActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
-        // TODO add your handling code here:
-
-
+        StudentProfileJPanel profilePanel = new StudentProfileJPanel(
+                business, student, CardSequencePanel);
+        CardSequencePanel.removeAll();
+        CardSequencePanel.add("Student Profile", profilePanel);
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
 
 }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
-        // TODO add your handling code here:
-
-
+        showPlaceholder("Graduation Audit");
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
-
-        CardSequencePanel.removeAll();
+        showPlaceholder("Registration");
 }//GEN-LAST:event_jButton11ActionPerformed
 
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
-        // TODO add your handling code here:
+        showPlaceholder("Transcript");
     }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void showPlaceholder(String featureName) {
+        JOptionPane.showMessageDialog(this,
+                featureName + " will be available in a later assignment batch.",
+                "Feature Placeholder", JOptionPane.INFORMATION_MESSAGE);
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
