@@ -1,0 +1,13 @@
+# NetBeans generated build output
+build/
+dist/
+
+# NetBeans user-specific settings
+nbproject/private/
+
+# Compiled Java artifacts
+*.class
+
+# Operating-system metadata
+.DS_Store
+
