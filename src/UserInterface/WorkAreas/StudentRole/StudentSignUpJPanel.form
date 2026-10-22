@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.9" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="80" pref="80" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="titleLabel" min="-2" max="-2" attributes="0"/>
+            <Component id="nuidMessageLabel" min="-2" max="-2" attributes="0"/>
+            <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Component id="nameLabel" min="-2" max="-2" attributes="0"/>
+              <Component id="nameTextField" max="32767" attributes="0"/>
+              <Component id="usernameLabel" min="-2" max="-2" attributes="0"/>
+              <Component id="usernameTextField" max="32767" attributes="0"/>
+              <Component id="passwordLabel" min="-2" max="-2" attributes="0"/>
+              <Component id="passwordField" max="32767" attributes="0"/>
+              <Component id="confirmPasswordLabel" min="-2" max="-2" attributes="0"/>
+              <Component id="confirmPasswordField" pref="280" max="32767" attributes="0"/>
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="createAccountButton" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="18" pref="18" max="-2" attributes="0"/>
+              <Component id="backButton" min="-2" max="-2" attributes="0"/>
+            </Group>
+          </Group>
+          <EmptySpace pref="300" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="35" pref="35" max="-2" attributes="0"/>
+          <Component id="titleLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="25" pref="25" max="-2" attributes="0"/>
+          <Component id="nameLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace max="-2" attributes="0"/>
+          <Component id="nameTextField" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="-2" attributes="0"/>
+          <Component id="usernameLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace max="-2" attributes="0"/>
+          <Component id="usernameTextField" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="-2" attributes="0"/>
+          <Component id="passwordLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace max="-2" attributes="0"/>
+          <Component id="passwordField" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="-2" attributes="0"/>
+          <Component id="confirmPasswordLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace max="-2" attributes="0"/>
+          <Component id="confirmPasswordField" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="16" pref="16" max="-2" attributes="0"/>
+          <Component id="nuidMessageLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="24" pref="24" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="createAccountButton" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="backButton" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace pref="60" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="titleLabel">
+      <Properties><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="24" style="1"/></Property><Property name="text" type="java.lang.String" value="Student Sign Up"/></Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="nameLabel"><Properties><Property name="text" type="java.lang.String" value="Full Name"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="nameTextField"/>
+    <Component class="javax.swing.JLabel" name="usernameLabel"><Properties><Property name="text" type="java.lang.String" value="Username"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="usernameTextField"/>
+    <Component class="javax.swing.JLabel" name="passwordLabel"><Properties><Property name="text" type="java.lang.String" value="Password"/></Properties></Component>
+    <Component class="javax.swing.JPasswordField" name="passwordField"/>
+    <Component class="javax.swing.JLabel" name="confirmPasswordLabel"><Properties><Property name="text" type="java.lang.String" value="Confirm Password"/></Properties></Component>
+    <Component class="javax.swing.JPasswordField" name="confirmPasswordField"/>
+    <Component class="javax.swing.JLabel" name="nuidMessageLabel"><Properties><Property name="text" type="java.lang.String" value="Your NUID will be assigned by an administrator."/></Properties></Component>
+    <Component class="javax.swing.JButton" name="createAccountButton">
+      <Properties><Property name="text" type="java.lang.String" value="Create Account"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="createAccountButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="backButton">
+      <Properties><Property name="text" type="java.lang.String" value="Back to Login"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="backButtonActionPerformed"/></Events>
+    </Component>
+  </SubComponents>
+</Form>

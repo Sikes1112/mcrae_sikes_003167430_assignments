@@ -15,6 +15,7 @@ import Business.UserAccounts.UserAccountDirectory;
 
 import UserInterface.WorkAreas.AdminRole.AdminRoleWorkAreaJPanel;
 import UserInterface.WorkAreas.FacultyRole.FacultyWorkAreaJPanel;
+import UserInterface.WorkAreas.StudentRole.StudentSignUpJPanel;
 import UserInterface.WorkAreas.StudentRole.StudentWorkAreaJPanel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -54,6 +55,7 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         SplitHomeArea = new javax.swing.JSplitPane();
         actionsidejpanel = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
+        SignUpButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         UserNameTextField = new javax.swing.JTextField();
         PasswordTextField = new javax.swing.JPasswordField();
@@ -70,6 +72,13 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 LoginButtonActionPerformed(evt);
+            }
+        });
+
+        SignUpButton.setText("Student Sign Up");
+        SignUpButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SignUpButtonActionPerformed(evt);
             }
         });
 
@@ -97,7 +106,8 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
                     .addComponent(UserNameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2)
                     .addComponent(PasswordTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(SignUpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         actionsidejpanelLayout.setVerticalGroup(
             actionsidejpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,7 +121,9 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
                 .addGap(0, 0, 0)
                 .addComponent(PasswordTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(SignUpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         SplitHomeArea.setLeftComponent(actionsidejpanel);
@@ -195,6 +207,30 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         LoginButtonActionPerformed(evt);
     }//GEN-LAST:event_PasswordTextFieldActionPerformed
 
+    private void SignUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUpButtonActionPerformed
+        StudentSignUpJPanel signUpPanel = new StudentSignUpJPanel(business,
+                CardSequencePanel, new Runnable() {
+                    @Override
+                    public void run() {
+                        showWelcomePage();
+                    }
+                });
+        CardSequencePanel.removeAll();
+        CardSequencePanel.add("Student Sign Up", signUpPanel);
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
+    }//GEN-LAST:event_SignUpButtonActionPerformed
+
+    private void showWelcomePage() {
+        CardSequencePanel.removeAll();
+        CardSequencePanel.add("Welcome", jLabel3);
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
+        UserNameTextField.setText("");
+        PasswordTextField.setText("");
+        UserNameTextField.requestFocusInWindow();
+    }
+
     /**
      * @param args the command line arguments
      */
@@ -236,6 +272,7 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel CardSequencePanel;
     private javax.swing.JPasswordField PasswordTextField;
+    private javax.swing.JButton SignUpButton;
     private javax.swing.JSplitPane SplitHomeArea;
     private javax.swing.JTextField UserNameTextField;
     private javax.swing.JPanel actionsidejpanel;
