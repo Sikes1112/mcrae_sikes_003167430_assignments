@@ -11,10 +11,12 @@
 package UserInterface.WorkAreas.AdminRole;
 
 import Business.Business;
+import Business.Profiles.EmployeeProfile;
 import UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp.ManageUserAccountsJPanel;
 import UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp.ManagePersonsJPanel;
 import UserInterface.WorkAreas.AdminRole.ManageStudentWorkResp.ManageStudentsJPanel;
 
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -25,14 +27,20 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
 
     javax.swing.JPanel CardSequencePanel;
     Business business;
+    EmployeeProfile employeeProfile;
 
     /**
      * Creates new form UnitRiskWorkArea
      */
 
     public AdminRoleWorkAreaJPanel(Business b, JPanel clp) {
+        this(b, null, clp);
+    }
 
+    public AdminRoleWorkAreaJPanel(Business b, EmployeeProfile profile,
+            JPanel clp) {
         business = b;
+        employeeProfile = profile;
         this.CardSequencePanel = clp;
         initComponents();
 
@@ -190,9 +198,23 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton8ActionPerformed
 
     private void jButton6IdentifyEventsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6IdentifyEventsActionPerformed
+        if (employeeProfile == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Admin profile information is unavailable.",
+                    "Profile Unavailable", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        AdminProfileJPanel profilePanel = new AdminProfileJPanel(
+                business, employeeProfile, CardSequencePanel);
+        CardSequencePanel.add("Admin Profile", profilePanel);
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(
+                CardSequencePanel);
     }//GEN-LAST:event_jButton6IdentifyEventsActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "Faculty management is not included in this assignment.",
+                "Feature Not Required", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jButton9ActionPerformed
 
 
