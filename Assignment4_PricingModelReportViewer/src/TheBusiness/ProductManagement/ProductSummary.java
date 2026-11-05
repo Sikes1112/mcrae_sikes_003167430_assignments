@@ -5,6 +5,8 @@
  */
 package TheBusiness.ProductManagement;
 
+import TheBusiness.Supplier.Supplier;
+
 /**
  *
  * @author kal bugrara
@@ -13,6 +15,7 @@ package TheBusiness.ProductManagement;
 public class ProductSummary {
 
     Product subjectproduct;
+    private Supplier supplier;
     int numberofsalesabovetarget;
     int numberofsalesbelowtarget;
     int productpriceperformance; //total profit above target --could be negative too
@@ -26,6 +29,23 @@ public class ProductSummary {
         productpriceperformance = p.getOrderPricePerformance();
         acutalsalesvolume = p.getSalesVolume();
         numberofsalesbelowtarget = p.getNumberOfProductSalesBelowTarget();
+    }
+
+    public ProductSummary(Product p, Supplier supplier) {
+        this(p);
+        this.supplier = supplier;
+    }
+
+    public String getProductName() {
+        return subjectproduct.toString();
+    }
+
+    public String getSupplierName() {
+        return supplier == null ? "" : supplier.getName();
+    }
+
+    public int getProductPrice() {
+        return subjectproduct.getTargetPrice();
     }
 
     public int getSalesRevenues() {

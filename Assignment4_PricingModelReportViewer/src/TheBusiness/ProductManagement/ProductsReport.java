@@ -6,6 +6,8 @@
 package TheBusiness.ProductManagement;
 
 import java.util.ArrayList;
+import TheBusiness.Business.Business;
+import TheBusiness.Supplier.Supplier;
 
 /**
  *
@@ -17,6 +19,33 @@ public class ProductsReport {
 
     public ProductsReport() {
         productsummarylist = new ArrayList();
+    }
+
+    public ProductsReport(Business business) {
+        this();
+        for (Supplier supplier : business.getSupplierDirectory().getSuplierList()) {
+            for (Product product : supplier.getProductCatalog().getProductList()) {
+                addProductSummary(new ProductSummary(product, supplier));
+            }
+        }
+        sortByPrice();
+    }
+
+    public ArrayList<ProductSummary> getProductSummaries() {
+        return productsummarylist;
+    }
+
+    private void sortByPrice() {
+        for (int i = 1; i < productsummarylist.size(); i++) {
+            ProductSummary current = productsummarylist.get(i);
+            int j = i - 1;
+            // Shift lower prices only, so ties keep supplier/catalog order.
+            while (j >= 0 && productsummarylist.get(j).getProductPrice() < current.getProductPrice()) {
+                productsummarylist.set(j + 1, productsummarylist.get(j));
+                j--;
+            }
+            productsummarylist.set(j + 1, current);
+        }
     }
 
     public void addProductSummary(ProductSummary ps) {

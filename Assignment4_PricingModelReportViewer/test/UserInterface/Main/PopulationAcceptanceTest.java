@@ -5,6 +5,8 @@ import TheBusiness.CustomerManagement.CustomerProfile;
 import TheBusiness.OrderManagement.Order;
 import TheBusiness.OrderManagement.OrderItem;
 import TheBusiness.ProductManagement.Product;
+import TheBusiness.ProductManagement.ProductSummary;
+import TheBusiness.ProductManagement.ProductsReport;
 import TheBusiness.Supplier.Supplier;
 import java.util.ArrayList;
 
@@ -16,6 +18,8 @@ public class PopulationAcceptanceTest {
         verifyPopulation(first);
         verifySamples(first);
         String original = describe(first);
+        verifyProductReport(first);
+        check(original.equals(describe(first)), "Report generation must not mutate the business");
         Business second = ConfigureABusiness.initialize();
         verifyPopulation(second);
         check(original.equals(describe(second)), "Fresh initialization must be reproducible");
@@ -143,6 +147,52 @@ public class PopulationAcceptanceTest {
                 "Existing login accounts must remain usable");
         System.out.println("Population: 1 Business, 50 suppliers, 30 x 50 products, 300 customers, "
                 + seenOrders.size() + " submitted orders, " + seenItems.size() + " lines; sales=" + totalSales);
+    }
+
+    private static void verifyProductReport(Business business) {
+        ArrayList<Product> catalogProducts = new ArrayList<>();
+        ArrayList<Supplier> owners = new ArrayList<>();
+        for (Supplier supplier : business.getSupplierDirectory().getSuplierList()) {
+            for (Product product : supplier.getProductCatalog().getProductList()) {
+                catalogProducts.add(product);
+                owners.add(supplier);
+            }
+        }
+        ArrayList<ProductSummary> rows = new ProductsReport(business).getProductSummaries();
+        ArrayList<ProductSummary> repeated = new ProductsReport(business).getProductSummaries();
+        check(rows.size() == 1500 && rows.size() == catalogProducts.size(), "All 1500 products required");
+        check(rows.get(0).getProductPrice() == 488 && rows.get(1499).getProductPrice() == 100,
+                "Independently known generated maximum/minimum target prices");
+        ArrayList<Product> seen = new ArrayList<>();
+        int previousPrice = Integer.MAX_VALUE;
+        int previousCatalogIndex = -1;
+        for (int r = 0; r < rows.size(); r++) {
+            ProductSummary row = rows.get(r);
+            int catalogIndex = -1;
+            for (int p = 0; p < catalogProducts.size(); p++) {
+                if (catalogProducts.get(p).toString().equals(row.getProductName())
+                        && owners.get(p).getName().equals(row.getSupplierName())) {
+                    catalogIndex = p;
+                    break;
+                }
+            }
+            check(catalogIndex >= 0, "Report row must match a real product and its owning supplier");
+            Product product = catalogProducts.get(catalogIndex);
+            check(!seen.contains(product), "Duplicate product in report");
+            seen.add(product);
+            check(row.getProductPrice() == product.getTargetPrice(), "Report must use target price");
+            check(row.getProductPrice() <= previousPrice, "Descending numeric prices");
+            if (row.getProductPrice() == previousPrice) {
+                check(catalogIndex > previousCatalogIndex, "Ties retain supplier/catalog insertion order");
+            }
+            previousPrice = row.getProductPrice();
+            previousCatalogIndex = catalogIndex;
+            check(repeated.get(r).getProductName().equals(row.getProductName())
+                    && repeated.get(r).getSupplierName().equals(row.getSupplierName())
+                    && repeated.get(r).getProductPrice() == row.getProductPrice(), "Repeat report ordering");
+        }
+        check(seen.size() == catalogProducts.size(), "No catalog product omitted");
+        System.out.println("Product report: 1500 unique catalog products; correct suppliers; descending 488..100; stable ties");
     }
 
     private static void verifySamples(Business business) {
