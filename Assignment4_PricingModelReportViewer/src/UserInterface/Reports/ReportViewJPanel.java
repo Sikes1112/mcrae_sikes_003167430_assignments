@@ -7,6 +7,8 @@ import TheBusiness.ProductManagement.ProductsReport;
 import TheBusiness.Supplier.SupplierReport;
 import TheBusiness.Supplier.SupplierSummary;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.util.Locale;
@@ -35,17 +37,25 @@ public class ReportViewJPanel extends JPanel {
 
     private void initializeComponents() {
         setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        setBackground(new Color(245, 247, 250));
+        Font textFont = getFont().deriveFont(Font.PLAIN, 13);
         JPanel heading = new JPanel(new BorderLayout(0, 8));
+        heading.setOpaque(false);
         JLabel title = new JLabel("Pricing Model Reports");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 16));
+        title.setFont(textFont.deriveFont(Font.BOLD, 18));
+        title.setForeground(new Color(0, 85, 85));
         heading.add(title, BorderLayout.NORTH);
-        JPanel selection = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel selection = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        selection.setOpaque(false);
         JLabel label = new JLabel("Report:");
+        label.setFont(textFont);
+        label.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 8));
         cmbReport = new JComboBox<String>(new String[] {
             "Most Expensive Products", "Most Valuable Customers", "Supplier Report"
         });
         cmbReport.setName("cmbReport");
+        cmbReport.setFont(textFont);
         label.setLabelFor(cmbReport);
         selection.add(label);
         selection.add(cmbReport);
@@ -59,13 +69,27 @@ public class ReportViewJPanel extends JPanel {
             }
         });
         tblReport.setName("tblReport");
+        tblReport.setFont(textFont);
+        tblReport.setForeground(new Color(31, 41, 55));
+        tblReport.setBackground(Color.WHITE);
+        tblReport.setSelectionBackground(new Color(204, 235, 231));
+        tblReport.setSelectionForeground(new Color(31, 41, 55));
         tblReport.setRowHeight(24);
+        DefaultTableCellRenderer headers = new DefaultTableCellRenderer();
+        headers.setFont(textFont.deriveFont(Font.BOLD));
+        headers.setForeground(Color.WHITE);
+        headers.setBackground(new Color(0, 102, 102));
+        headers.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
+        tblReport.getTableHeader().setFont(headers.getFont());
+        tblReport.getTableHeader().setDefaultRenderer(headers);
         tblReport.setFillsViewportHeight(true);
         tblReport.setAutoCreateRowSorter(false);
         tblReport.getTableHeader().setReorderingAllowed(false);
         add(new JScrollPane(tblReport), BorderLayout.CENTER);
         lblNote = new JLabel();
         lblNote.setName("lblNote");
+        lblNote.setFont(textFont.deriveFont(12f));
+        lblNote.setForeground(new Color(71, 85, 105));
         add(lblNote, BorderLayout.SOUTH);
 
         // Attach after all controls exist; construction does not fire an early reload.
@@ -88,16 +112,23 @@ public class ReportViewJPanel extends JPanel {
         } else if (cmbReport.getSelectedIndex() == 2) {
             populateSupplierReport();
         }
+        if (tblReport.getRowCount() > 0) {
+            tblReport.scrollRectToVisible(tblReport.getCellRect(0, 0, true));
+        }
     }
 
     private DefaultTableModel configureTable(String[] columns, int firstNumericColumn) {
         DefaultTableModel model = (DefaultTableModel) tblReport.getModel();
         model.setRowCount(0);
         model.setColumnIdentifiers(columns);
+        tblReport.getTableHeader().setPreferredSize(new Dimension(0, 30));
         DefaultTableCellRenderer numbers = new DefaultTableCellRenderer();
         numbers.setHorizontalAlignment(SwingConstants.RIGHT);
         for (int c = 0; c < columns.length; c++) {
-            tblReport.getColumnModel().getColumn(c).setPreferredWidth(160);
+            int headerWidth = tblReport.getTableHeader().getFontMetrics(tblReport.getTableHeader().getFont())
+                    .stringWidth(columns[c]) + 20;
+            tblReport.getColumnModel().getColumn(c).setMinWidth(headerWidth);
+            tblReport.getColumnModel().getColumn(c).setPreferredWidth(Math.max(160, headerWidth));
             if (c >= firstNumericColumn) {
                 tblReport.getColumnModel().getColumn(c).setCellRenderer(numbers);
             }
@@ -133,8 +164,11 @@ public class ReportViewJPanel extends JPanel {
         DefaultTableModel model = configureTable(new String[] {
             "Supplier Name", "Total Sales", "Loyalty Score", "Average Spending per Customer", "Top 5 Sales Score"
         }, 1);
-        tblReport.getColumnModel().getColumn(3).setMinWidth(210);
-        tblReport.getColumnModel().getColumn(3).setPreferredWidth(230);
+        // Wrap the longest heading so all five columns fit a practical desktop window.
+        tblReport.getColumnModel().getColumn(3).setHeaderValue("<html>Average Spending<br>per Customer</html>");
+        tblReport.getColumnModel().getColumn(3).setMinWidth(145);
+        tblReport.getColumnModel().getColumn(3).setPreferredWidth(180);
+        tblReport.getTableHeader().setPreferredSize(new Dimension(0, 44));
         SupplierReport report = new SupplierReport(business);
         for (SupplierSummary summary : report.getSupplierSummaries()) {
             model.addRow(new Object[] {summary.getSupplierName(),

@@ -21,6 +21,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import javax.swing.table.TableColumn;
 
 /** Main-based EDT checks; these do not establish native JFrame/Designer acceptance. */
 public class ReportViewerAcceptanceTest {
@@ -30,6 +32,7 @@ public class ReportViewerAcceptanceTest {
         "Average Spending per Customer", "Top 5 Sales Score"};
 
     public static void main(String[] args) throws Exception {
+        UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
         SwingUtilities.invokeAndWait(new Runnable() {
             public void run() {
                 verifyFixture();
@@ -194,9 +197,56 @@ public class ReportViewerAcceptanceTest {
                     selector.setSelectedIndex(0);
                     verifyStructure(table, PRODUCT_COLUMNS, 1500);
                 }
+                verifyDesktopLayout(panel, selector, table);
                 System.out.println("Generated viewer on EDT: Products 3/1500 -> Customers 2/300 -> Suppliers 5/50 -> Products; values verified");
             }
         });
+    }
+
+    private static void verifyDesktopLayout(JPanel panel, JComboBox<?> selector, JTable table) {
+        JScrollPane scroll = (JScrollPane) SwingUtilities.getAncestorOfClass(JScrollPane.class, table);
+        // Reproduce JTable.addNotify's header installation without creating a native JFrame.
+        scroll.setColumnHeaderView(table.getTableHeader());
+        int[][] sizes = {{730, 510}, {880, 600}, {1110, 750}};
+        for (int[] size : sizes) {
+            panel.setSize(size[0], size[1]);
+            for (int report = 0; report < 3; report++) {
+                selector.setSelectedIndex(report);
+                layoutComponents(panel);
+                check(table.getVisibleRect().y == 0, "Selecting a report returns to its highest-ranked row");
+                check(table.getWidth() <= scroll.getViewport().getWidth(), "No horizontal overflow at desktop sizes");
+                for (int c = 0; c < table.getColumnCount(); c++) {
+                    TableColumn column = table.getColumnModel().getColumn(c);
+                    Component header = table.getTableHeader().getDefaultRenderer().getTableCellRendererComponent(
+                            table, column.getHeaderValue(), false, false, -1, c);
+                    check(header.getPreferredSize().width <= column.getWidth()
+                            && header.getPreferredSize().height <= table.getTableHeader().getHeight(),
+                            "Header fits its column and header row");
+                    if (table.getRowCount() > 0) {
+                        Component value = table.prepareRenderer(table.getCellRenderer(0, c), 0, c);
+                        check(value.getPreferredSize().width <= column.getWidth(), "Representative values fit");
+                    }
+                }
+                JLabel note = (JLabel) find(panel, "lblNote");
+                check(note.getPreferredSize().width <= note.getWidth(), "Report explanation is not clipped");
+                java.awt.Point point = SwingUtilities.convertPoint(selector.getParent(), selector.getLocation(), panel);
+                check(point.x >= 0 && point.x + selector.getWidth() <= panel.getWidth()
+                        && point.y + selector.getHeight() < scroll.getY(), "Selector stays above table and inside panel");
+                int last = table.getRowCount() - 1;
+                table.scrollRectToVisible(table.getCellRect(last, 0, true));
+                check(table.getVisibleRect().intersects(table.getCellRect(last, 0, true)), "Final record is scrollable");
+            }
+        }
+        System.out.println("Desktop layout: all three reports at 730x510, 880x600, 1110x750; headers, values, footer and scrolling passed");
+    }
+
+    private static void layoutComponents(Container parent) {
+        parent.doLayout();
+        for (Component child : parent.getComponents()) {
+            if (child instanceof Container) {
+                layoutComponents((Container) child);
+            }
+        }
     }
 
     private static void verifyValues(JTable table, String[] columns, String[][] rows) {
