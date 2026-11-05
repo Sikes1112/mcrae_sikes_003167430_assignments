@@ -16,6 +16,7 @@ import UserInterface.Main.WorkSpaceProfiles.BusinessManagerWorkAreaJPanel;
 import UserInterface.Main.WorkSpaceProfiles.MarketingManagerWorkAreaJPanel1;
 import UserInterface.Main.WorkSpaceProfiles.SalesPersonWorkAreaJPanel;
 import javax.swing.JPanel;
+import UserInterface.Reports.ReportViewJPanel;
 
 /**
  *
@@ -24,6 +25,7 @@ import javax.swing.JPanel;
 public class PricingMainFrame extends javax.swing.JFrame {
 
     Business business;
+    private ReportViewJPanel reportView;
 
     /**
      * Creates new form PricingMainFrame
@@ -32,11 +34,29 @@ public class PricingMainFrame extends javax.swing.JFrame {
     public PricingMainFrame() {
         initComponents();
         business = ConfigureABusiness.initialize();
+        reportView = new ReportViewJPanel(business);
+        javax.swing.JButton reportsButton = new javax.swing.JButton("Reports");
+        reportsButton.setName("btnReports");
+        reportsButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                insert(reportView);
+            }
+        });
+        actionsidejpanel.add(reportsButton,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 205, 130, 30));
+        insert(reportView);
+        setTitle("Assignment 4 - Pricing Model Report Viewer");
+        setSize(1050, 650);
+        setMinimumSize(new java.awt.Dimension(900, 560));
 
     }
 
     public void insert(JPanel jpanel) {
-
+        CardSequencePanel.removeAll();
+        CardSequencePanel.add(jpanel, "Reports");
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "Reports");
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
     }
 
     /**

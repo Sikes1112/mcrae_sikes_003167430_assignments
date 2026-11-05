@@ -37,8 +37,21 @@ a4_check_dir=$(mktemp -d)
 mkdir "$a4_check_dir/classes" "$a4_check_dir/tests"
 rg --files src -g '*.java' > "$a4_check_dir/sources.txt"
 javac --release 8 -proc:none -cp lib/absolutelayout/AbsoluteLayout.jar -d "$a4_check_dir/classes" @"$a4_check_dir/sources.txt"
-javac --release 8 -proc:none -cp "$a4_check_dir/classes:lib/absolutelayout/AbsoluteLayout.jar" -d "$a4_check_dir/tests" test/UserInterface/Main/PopulationAcceptanceTest.java
+rg --files test -g '*.java' > "$a4_check_dir/tests.txt"
+javac --release 8 -proc:none -cp "$a4_check_dir/classes:lib/absolutelayout/AbsoluteLayout.jar" -d "$a4_check_dir/tests" @"$a4_check_dir/tests.txt"
+java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" TheBusiness.ReportAcceptanceTest
+java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Reports.ReportViewerAcceptanceTest
 java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Main.PopulationAcceptanceTest
 ```
 
 Batch 2 verification passed: clean Ant jar build in an isolated copy, Java 8 API compilation, all population/reference/pricing/repeat-initialization checks, and rejected-line checks. Independently calculated sample order totals are 90, 758 and 2,720; generated actual sales total 2,916,400. All 11 form XML/pairs/handlers and required library CRCs passed. AGENTS.md, forms, startup configuration and libraries are unchanged. Existing compiler warnings remain. Native NetBeans Designer and interactive GUI checks remain pending; headless model checks do not establish them.
+
+## Batch 6 report viewer
+
+Run Project or the built JAR opens `PricingMainFrame` directly on Most Expensive Products. The Reports button returns to the same viewer and preserves its selected report. Existing login controls and role handlers are retained. One Business is initialized by the frame and shared with the viewer; changing reports never repopulates it.
+
+The selector displays all products (1,500 rows / 3 columns), customers (300 / 2), or suppliers (50 / 5). Amounts use grouping and two decimals without an assumed currency symbol. Product Price means target price; sales use Submitted orders. Loyalty and Top 5 scores display as percentages. The table is scrollable and noneditable; model report ordering is preserved without sorting formatted strings.
+
+**Form-authoring limitation:** native NetBeans could not launch in this environment (macOS launcher returned `kLSNoExecutableErr`; the Unix launcher aborted during native startup). An isolated attempt to use the installed form engine also failed with `HeadlessException`. Consequently `UserInterface/Reports/ReportViewJPanel.java` is an ordinary code-defined Swing panel using BorderLayout and FlowLayout, with no fabricated `.form`. The Reports button is added at runtime outside the original frame's generated sections. Every existing `.form` and generated Java block remains unchanged. This differs from the plan's GUI Builder authoring approach: the new panel and runtime button are not editable in Designer. Native NetBeans/GUI interaction and visual acceptance remain pending for review; XML/component checks do not establish them.
+
+The main-based viewer harness runs on the Swing EDT and checks fixture values, formatting, schema changes, empty reports, repeated selection, noneditability, and component-level CardLayout return. The population harness also exercises the viewer with the actual initialized Business and verifies all displayed rows against report objects plus model nonmutation. No JFrame is constructed in the headless checks.

@@ -12,11 +12,12 @@ import TheBusiness.Supplier.Supplier;
 import TheBusiness.Supplier.SupplierReport;
 import TheBusiness.Supplier.SupplierSummary;
 import java.util.ArrayList;
+import UserInterface.Reports.ReportViewerAcceptanceTest;
 
 /** Focused, main-based checks; no testing framework or GUI is required. */
 public class PopulationAcceptanceTest {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Business first = ConfigureABusiness.initialize();
         verifyPopulation(first);
         verifySamples(first);
@@ -24,6 +25,7 @@ public class PopulationAcceptanceTest {
         verifyProductReport(first);
         verifyCustomerReport(first);
         verifySupplierReport(first);
+        ReportViewerAcceptanceTest.verifyPopulatedBusiness(first);
         check(original.equals(describe(first)), "Report generation must not mutate the business");
         Business second = ConfigureABusiness.initialize();
         verifyPopulation(second);
