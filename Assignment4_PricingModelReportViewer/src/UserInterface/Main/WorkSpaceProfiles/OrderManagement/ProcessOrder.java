@@ -8,7 +8,6 @@ package UserInterface.Main.WorkSpaceProfiles.OrderManagement;
 import UserInterface.ProductManagement.*;
 import TheBusiness.Business.Business;
 import TheBusiness.CustomerManagement.CustomerProfile;
-import TheBusiness.OrderManagement.MasterOrderList;
 import TheBusiness.OrderManagement.Order;
 import TheBusiness.OrderManagement.OrderItem;
 import TheBusiness.ProductManagement.Product;
@@ -30,6 +29,7 @@ public class ProcessOrder extends javax.swing.JPanel {
      * Creates new form ManageSuppliersJPanel
      */
     JPanel CardSequencePanel;
+    private JPanel parentPanel;
     Business business;
     Supplier selectedsupplier;
     Product selectedproduct;
@@ -38,6 +38,12 @@ public class ProcessOrder extends javax.swing.JPanel {
     SalesPersonProfile salesperson;
 
     public ProcessOrder(Business bz, CustomerProfile cp, SalesPersonProfile spp, JPanel jp) {
+        this(bz, cp, spp, jp, null);
+    }
+
+    public ProcessOrder(Business bz, CustomerProfile cp, SalesPersonProfile spp, JPanel jp, JPanel parentPanel) {
+        this.parentPanel = parentPanel;
+        setName("ProcessOrder");
 
         CardSequencePanel = jp;
         this.business = bz;
@@ -46,8 +52,6 @@ public class ProcessOrder extends javax.swing.JPanel {
         salesperson = spp;
         salesPersonTextField.setText(salesperson.getPerson().toString());
         customerTextField.setText(customer.getCustomerId());
-        MasterOrderList mol = business.getMasterOrderList();
-        currentOrder =  mol.newOrder(customer, salesperson); //no order was made yet
         initializeTable();
 
     }
@@ -358,20 +362,34 @@ public class ProcessOrder extends javax.swing.JPanel {
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
         // TODO add your handling code here:
-        currentOrder.CancelOrder();
-        CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (currentOrder != null) {
+            currentOrder.CancelOrder();
+        }
+        returnToParent();
 
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
         // TODO add your handling code here:
-        currentOrder.Submit();
-        CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (currentOrder != null) {
+            currentOrder.Submit();
+        }
+        returnToParent();
 
 
     }//GEN-LAST:event_NextActionPerformed
+
+    private void returnToParent() {
+        CardSequencePanel.remove(this);
+        java.awt.CardLayout layout = (java.awt.CardLayout) CardSequencePanel.getLayout();
+        if (parentPanel != null) {
+            layout.show(CardSequencePanel, parentPanel.getName());
+        } else {
+            layout.previous(CardSequencePanel);
+        }
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
+    }
 
     private void SupplierCatalogTableMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SupplierCatalogTableMousePressed
         // TODO add your handling code here:
@@ -433,6 +451,9 @@ public class ProcessOrder extends javax.swing.JPanel {
         selectedproduct = (Product) SupplierCatalogTable.getValueAt(selectedrow, 0);
         if (selectedproduct == null) return;
         
+        if (currentOrder == null) {
+            currentOrder = business.getMasterOrderList().newOrder(customer, salesperson);
+        }
         OrderItem item = currentOrder.newOrderItem(selectedproduct, 1000, 1);
             Object[] row = new Object[5];
 

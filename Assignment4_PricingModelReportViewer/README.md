@@ -27,7 +27,7 @@ One fresh Business contains 50 suppliers, the first 30 with 50 products each, 30
 
 ## Focused checks
 
-With a JDK supporting `--release 8`, compile and run the three main-based harnesses in temporary directories:
+With a JDK supporting `--release 8`, compile and run the four main-based harnesses in temporary directories:
 
 ```sh
 a4_check_dir=$(mktemp -d)
@@ -39,9 +39,32 @@ javac --release 8 -proc:none -cp "$a4_check_dir/classes:lib/absolutelayout/Absol
 java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" TheBusiness.ReportAcceptanceTest
 java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Reports.ReportViewerAcceptanceTest
 java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Main.PopulationAcceptanceTest
+java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Main.NavigationAcceptanceTest
 ```
 
 These check independent calculation fixtures, population, references, status exclusions, report ordering, reconciliation, table contents, switching, desktop layout, scrolling, and model preservation. No extra testing framework is required. Preserve the user-provided AGENTS.md unchanged.
+
+## Navigation (Batch 8)
+
+The frame is the host; its login controls and Reports button remain in the sidebar. Reports is the initial/root screen, so Back is hidden and disabled there. Entering Reports from another screen enables `<< Back` to that exact screen. Report choices are views in the same panel, not Back destinations. Report selection is retained. Repeated login for the same profile reuses its workspace; changing profiles replaces the workspace cards without rebuilding the Business.
+
+| Reachable screen / route | Return path |
+|---|---|
+| Initial Report Viewer | No previous screen; no Back |
+| Sales login → Sales workspace | Sidebar Reports; Performance Reports also opens the viewer, whose Back restores Sales |
+| Sales → Serve Customers (valid customer) → ProcessOrder | Existing Cancel or Submit returns to Sales; Reports/Back can temporarily leave and restore the editor |
+| Sales → Review Order Status History → ManageSalesPersonOrders | Existing `<< Back` → Sales |
+| Marketing login → Marketing workspace | Sidebar Reports or Performance Reports; viewer Back restores Marketing |
+| Marketing → Manage Markets → ManageTheBusinessJPanel | Existing `<< Back` → Marketing |
+| ManageTheBusinessJPanel → Next → ManageBusinessDetail1 | Existing `<< Back` → ManageTheBusinessJPanel |
+| Marketing → Manage Channels → ManageSuppliersJPanel | Existing `<< Back` → Marketing |
+| ManageSuppliersJPanel → select product → Next → ManageProductPerformanceDetail | Existing `<< Back` → ManageSuppliersJPanel |
+
+The Markets/Channels button labels and their legacy placeholder destinations above are instructor-provided; this batch does not implement market/channel management. Manage Profile, Review Comission, Manage Prices, and the order-history Next button have no implemented destination and are disabled with explanatory tooltips. Performance Reports buttons now open the completed viewer instead of clearing the card area. Invalid customer/product selections stay on the parent screen.
+
+BusinessManagerWorkAreaJPanel has no seeded Admin login, and ManageProductPerformanceDetail1 has no caller: neither is reachable in the supplied startup flow, and neither was changed. No Logout/Return screen exists. Other instructor placeholders, including Add2 and the unpopulated legacy order-history table, remain outside the navigation correction.
+
+Existing child Back buttons now target a retained parent directly, rather than cycling unrelated cards. Open child panels are reused; closed children are removed. Merely opening/leaving the order editor does not register an order. The first explicit Add creates it; explicit Cancel/Submit still update its status and return. Pure navigation leaves the 600 orders and sales of 2,916,400 unchanged.
 
 ## Verification limitations
 

@@ -21,10 +21,17 @@ public class ManageProductPerformanceDetail extends javax.swing.JPanel {
      * Creates new form ManageSuppliersJPanel
      */
     JPanel CardSequencePanel;
+    private JPanel parentPanel;
     Supplier selectedsupplier;
     Product selectedproduct;
 
     public ManageProductPerformanceDetail(Product product, JPanel jp) {
+        this(product, jp, null);
+    }
+
+    public ManageProductPerformanceDetail(Product product, JPanel jp, JPanel parentPanel) {
+        this.parentPanel = parentPanel;
+        setName("ProductDetail");
 
         CardSequencePanel = jp;
         this.selectedproduct = product;
@@ -127,7 +134,14 @@ public class ManageProductPerformanceDetail extends javax.swing.JPanel {
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
         // TODO add your handling code here:
         CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        java.awt.CardLayout layout = (java.awt.CardLayout) CardSequencePanel.getLayout();
+        if (parentPanel != null) {
+            layout.show(CardSequencePanel, parentPanel.getName());
+        } else {
+            layout.previous(CardSequencePanel);
+        }
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
 
 
     }//GEN-LAST:event_BackActionPerformed

@@ -24,11 +24,20 @@ public class ManageSuppliersJPanel extends javax.swing.JPanel {
      * Creates new form ManageSuppliersJPanel
      */
     JPanel CardSequencePanel;
+    private JPanel parentPanel;
     Business business;
+    private ManageProductPerformanceDetail detailPanel;
+    private Product detailProduct;
     Supplier selectedsupplier;
     Product selectedproduct;
 
     public ManageSuppliersJPanel(Business bz, JPanel jp) {
+        this(bz, jp, null);
+    }
+
+    public ManageSuppliersJPanel(Business bz, JPanel jp, JPanel parentPanel) {
+        this.parentPanel = parentPanel;
+        setName("Suppliers");
         CardSequencePanel = jp;
         this.business = bz;
         initComponents();
@@ -79,6 +88,7 @@ public class ManageSuppliersJPanel extends javax.swing.JPanel {
     }
 
     public void refreshTable() {
+        selectedproduct = null;
 
 //clear supplier table
         int rc = SupplierCatalogTable.getRowCount();
@@ -248,17 +258,38 @@ public class ManageSuppliersJPanel extends javax.swing.JPanel {
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
         // TODO add your handling code here:
+        if (detailPanel != null) {
+            CardSequencePanel.remove(detailPanel);
+        }
         CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        java.awt.CardLayout layout = (java.awt.CardLayout) CardSequencePanel.getLayout();
+        if (parentPanel != null) {
+            layout.show(CardSequencePanel, parentPanel.getName());
+        } else {
+            layout.previous(CardSequencePanel);
+        }
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
 
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
         // TODO add your handling code here:
         
-        ManageProductPerformanceDetail mppd = new ManageProductPerformanceDetail(selectedproduct, CardSequencePanel);
-        CardSequencePanel.add(mppd);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        int selectedRow = SupplierCatalogTable.getSelectedRow();
+        if (selectedRow < 0 || selectedRow >= SupplierCatalogTable.getRowCount()) {
+            return;
+        }
+        selectedproduct = (Product) SupplierCatalogTable.getValueAt(selectedRow, 0);
+        if (detailPanel == null || detailPanel.getParent() != CardSequencePanel || detailProduct != selectedproduct) {
+            if (detailPanel != null) {
+                CardSequencePanel.remove(detailPanel);
+            }
+            detailPanel = new ManageProductPerformanceDetail(selectedproduct, CardSequencePanel, this);
+            detailProduct = selectedproduct;
+            CardSequencePanel.add(detailPanel.getName(), detailPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, detailPanel.getName());
 
     }//GEN-LAST:event_NextActionPerformed
 

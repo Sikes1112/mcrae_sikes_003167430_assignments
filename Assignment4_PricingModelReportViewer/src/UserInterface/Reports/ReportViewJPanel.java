@@ -14,6 +14,7 @@ import java.awt.Font;
 import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JComboBox;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -25,14 +26,35 @@ import javax.swing.table.DefaultTableModel;
 /** Code-defined Swing panel; no GUI Builder metadata is generated for this class. */
 public class ReportViewJPanel extends JPanel {
     private Business business;
+    private JPanel cardSequencePanel;
+    private JPanel returnPanel;
+    private JButton btnBack;
     private JComboBox<String> cmbReport;
     private JTable tblReport;
     private JLabel lblNote;
 
     public ReportViewJPanel(Business business) {
+        this(business, null);
+    }
+
+    public ReportViewJPanel(Business business, JPanel cardSequencePanel) {
         this.business = business;
+        this.cardSequencePanel = cardSequencePanel;
+        setName("Reports");
         initializeComponents();
         loadSelectedReport();
+    }
+
+    public void setReturnPanel(JPanel panel) {
+        returnPanel = panel;
+        btnBack.setVisible(panel != null && cardSequencePanel != null);
+        btnBack.setEnabled(panel != null && cardSequencePanel != null);
+        if (panel != null) {
+            btnBack.setToolTipText("Return to " + panel.getName());
+        }
+        loadSelectedReport();
+        revalidate();
+        repaint();
     }
 
     private void initializeComponents() {
@@ -59,6 +81,22 @@ public class ReportViewJPanel extends JPanel {
         label.setLabelFor(cmbReport);
         selection.add(label);
         selection.add(cmbReport);
+        selection.add(javax.swing.Box.createHorizontalStrut(8));
+        btnBack = new JButton("<< Back");
+        btnBack.setName("btnBack");
+        btnBack.setFont(textFont);
+        btnBack.setMnemonic(java.awt.event.KeyEvent.VK_B);
+        btnBack.setVisible(false);
+        btnBack.setEnabled(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                if (returnPanel != null && cardSequencePanel != null) {
+                    ((java.awt.CardLayout) cardSequencePanel.getLayout())
+                            .show(cardSequencePanel, returnPanel.getName());
+                }
+            }
+        });
+        selection.add(btnBack);
         heading.add(selection, BorderLayout.CENTER);
         add(heading, BorderLayout.NORTH);
 

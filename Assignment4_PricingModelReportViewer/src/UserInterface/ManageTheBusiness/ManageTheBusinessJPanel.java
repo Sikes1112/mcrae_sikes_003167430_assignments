@@ -21,11 +21,19 @@ public class ManageTheBusinessJPanel extends javax.swing.JPanel {
      * Creates new form ManageSuppliersJPanel
      */
     JPanel CardSequencePanel;
+    private JPanel parentPanel;
     Business business;
+    private ManageBusinessDetail1 detailPanel;
     Supplier selectedsupplier;
     Product selectedproduct;
 
     public ManageTheBusinessJPanel(Business bz, JPanel jp) {
+        this(bz, jp, null);
+    }
+
+    public ManageTheBusinessJPanel(Business bz, JPanel jp, JPanel parentPanel) {
+        this.parentPanel = parentPanel;
+        setName("ManageBusiness");
         CardSequencePanel = jp;
         this.business = bz;
         initComponents();
@@ -76,17 +84,29 @@ public class ManageTheBusinessJPanel extends javax.swing.JPanel {
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
         // TODO add your handling code here:
+        if (detailPanel != null) {
+            CardSequencePanel.remove(detailPanel);
+        }
         CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        java.awt.CardLayout layout = (java.awt.CardLayout) CardSequencePanel.getLayout();
+        if (parentPanel != null) {
+            layout.show(CardSequencePanel, parentPanel.getName());
+        } else {
+            layout.previous(CardSequencePanel);
+        }
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
 
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
         // TODO add your handling code here:
         
-        ManageBusinessDetail1 mppd = new ManageBusinessDetail1(business, CardSequencePanel);
-        CardSequencePanel.add(mppd);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (detailPanel == null || detailPanel.getParent() != CardSequencePanel) {
+            detailPanel = new ManageBusinessDetail1(business, CardSequencePanel, this);
+            CardSequencePanel.add(detailPanel.getName(), detailPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, detailPanel.getName());
 
     }//GEN-LAST:event_NextActionPerformed
 

@@ -14,6 +14,7 @@ import TheBusiness.Business.Business;
 import UserInterface.ManageTheBusiness.ManageTheBusinessJPanel;
 import UserInterface.ProductManagement.ManageSuppliersJPanel;
 import javax.swing.JPanel;
+import UserInterface.Reports.ReportViewJPanel;
 
 /**
  *
@@ -23,16 +24,27 @@ public class MarketingManagerWorkAreaJPanel1 extends javax.swing.JPanel {
 
     javax.swing.JPanel CardSequencePanel;
     Business business;
+    private ReportViewJPanel reports;
+    private ManageTheBusinessJPanel marketsPanel;
+    private ManageSuppliersJPanel suppliersPanel;
 
     /**
      * Creates new form UnitRiskWorkArea
      */
 
     public MarketingManagerWorkAreaJPanel1(Business b, JPanel clp) {
+        this(b, clp, null);
+    }
+
+    public MarketingManagerWorkAreaJPanel1(Business b, JPanel clp, ReportViewJPanel reports) {
+        this.reports = reports;
+        setName("Marketing");
 
         business = b;
         this.CardSequencePanel = clp;
         initComponents();
+        jButton6.setEnabled(false);
+        jButton6.setToolTipText("Instructor placeholder; no price-management screen is provided.");
 
     }
 
@@ -150,22 +162,22 @@ public class MarketingManagerWorkAreaJPanel1 extends javax.swing.JPanel {
 
     private void jButton4IdentifyResourceAssetsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4IdentifyResourceAssetsActionPerformed
         // TODO add your handling code here:
-        CardSequencePanel.removeAll();
-
-        ManageTheBusinessJPanel aos = new ManageTheBusinessJPanel(business, CardSequencePanel);
-
-        CardSequencePanel.add("ManageVulns", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (marketsPanel == null || marketsPanel.getParent() != CardSequencePanel) {
+            marketsPanel = new ManageTheBusinessJPanel(business, CardSequencePanel, this);
+            CardSequencePanel.add(marketsPanel.getName(), marketsPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, marketsPanel.getName());
 
     }//GEN-LAST:event_jButton4IdentifyResourceAssetsActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
         // TODO add your handling code here:
 
-        ManageSuppliersJPanel iet = new ManageSuppliersJPanel(business, CardSequencePanel);
-
-        CardSequencePanel.add("FindResourceAsset", iet);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (suppliersPanel == null || suppliersPanel.getParent() != CardSequencePanel) {
+            suppliersPanel = new ManageSuppliersJPanel(business, CardSequencePanel, this);
+            CardSequencePanel.add(suppliersPanel.getName(), suppliersPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, suppliersPanel.getName());
 
     }//GEN-LAST:event_jButton10ActionPerformed
 
@@ -180,13 +192,10 @@ public class MarketingManagerWorkAreaJPanel1 extends javax.swing.JPanel {
 }//GEN-LAST:event_jButton6IdentifyEventsActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
-
-        CardSequencePanel.removeAll();
-//        ManageIncidents aos = new  ManageIncidents(businessunit, CardSequencePanel);
-        // aos.setAgenda(businessunit.getRiskManagementAgenda());
-//        CardSequencePanel.add("RiskAgendaObjectives", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (reports != null) {
+            reports.setReturnPanel(this);
+            ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "Reports");
+        }
 }//GEN-LAST:event_jButton11ActionPerformed
 
 

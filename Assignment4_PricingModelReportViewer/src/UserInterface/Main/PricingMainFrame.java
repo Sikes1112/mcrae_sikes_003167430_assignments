@@ -26,6 +26,8 @@ public class PricingMainFrame extends javax.swing.JFrame {
 
     Business business;
     private ReportViewJPanel reportView;
+    private JPanel workArea;
+    private Profile activeProfile;
 
     /**
      * Creates new form PricingMainFrame
@@ -34,7 +36,7 @@ public class PricingMainFrame extends javax.swing.JFrame {
     public PricingMainFrame() {
         initComponents();
         business = ConfigureABusiness.initialize();
-        reportView = new ReportViewJPanel(business);
+        reportView = new ReportViewJPanel(business, CardSequencePanel);
         javax.swing.JButton reportsButton = new javax.swing.JButton("Reports");
         reportsButton.setName("btnReports");
         reportsButton.addActionListener(new java.awt.event.ActionListener() {
@@ -52,8 +54,14 @@ public class PricingMainFrame extends javax.swing.JFrame {
     }
 
     public void insert(JPanel jpanel) {
-        CardSequencePanel.removeAll();
-        CardSequencePanel.add(jpanel, "Reports");
+        for (java.awt.Component component : CardSequencePanel.getComponents()) {
+            if (component.isVisible() && component != jpanel) {
+                reportView.setReturnPanel((JPanel) component);
+            }
+        }
+        if (jpanel.getParent() != CardSequencePanel) {
+            CardSequencePanel.add(jpanel, "Reports");
+        }
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "Reports");
         CardSequencePanel.revalidate();
         CardSequencePanel.repaint();
@@ -124,39 +132,30 @@ public class PricingMainFrame extends javax.swing.JFrame {
         if (useraccount == null) {
             return;
         }
-        SalesPersonWorkAreaJPanel salesworkarea;
-        MarketingManagerWorkAreaJPanel1 marketingworkarea;
-        BusinessManagerWorkAreaJPanel bzmanagerworkarea;
-        String r = useraccount.getRole();
         Profile profile = useraccount.getAssociatedPersonProfile();
-        //       if (r.equalsIgnoreCase("sales")) {
-        
-        if (profile instanceof SalesPersonProfile) {
-
-            SalesPersonProfile spp = (SalesPersonProfile) profile;
-            salesworkarea = new SalesPersonWorkAreaJPanel(business, spp, CardSequencePanel);
+        if (workArea == null || activeProfile != profile) {
+            JPanel nextWorkArea;
+            if (profile instanceof SalesPersonProfile) {
+                nextWorkArea = new SalesPersonWorkAreaJPanel(business, (SalesPersonProfile) profile,
+                        CardSequencePanel, reportView);
+            } else if (profile instanceof MarketingPersonProfile) {
+                nextWorkArea = new MarketingManagerWorkAreaJPanel1(business, CardSequencePanel, reportView);
+            } else if (profile instanceof EmployeeProfile) {
+                nextWorkArea = new BusinessManagerWorkAreaJPanel(business, CardSequencePanel);
+                nextWorkArea.setName("Admin");
+            } else {
+                return;
+            }
             CardSequencePanel.removeAll();
-            CardSequencePanel.add("Sales", salesworkarea);
-            ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
+            reportView.setReturnPanel(null);
+            CardSequencePanel.add("Reports", reportView);
+            workArea = nextWorkArea;
+            activeProfile = profile;
+            CardSequencePanel.add(workArea.getName(), workArea);
         }
-
-        if (profile instanceof MarketingPersonProfile) {
-            marketingworkarea = new MarketingManagerWorkAreaJPanel1(business, CardSequencePanel);
-            CardSequencePanel.removeAll();
-            CardSequencePanel.add("Marketing", marketingworkarea);
-            ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
-        }
-
-        if (profile instanceof EmployeeProfile) {
-
-            bzmanagerworkarea = new BusinessManagerWorkAreaJPanel(business, CardSequencePanel);
-            CardSequencePanel.removeAll();
-            CardSequencePanel.add("Admin", bzmanagerworkarea);
-            ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
-        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, workArea.getName());
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
 
     }//GEN-LAST:event_LoginButtonActionPerformed
 

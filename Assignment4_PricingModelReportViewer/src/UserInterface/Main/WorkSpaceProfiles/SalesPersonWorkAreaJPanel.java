@@ -16,6 +16,7 @@ import TheBusiness.SalesManagement.SalesPersonProfile;
 import UserInterface.Main.WorkSpaceProfiles.OrderManagement.ManageSalesPersonOrders;
 import UserInterface.Main.WorkSpaceProfiles.OrderManagement.ProcessOrder;
 import javax.swing.JPanel;
+import UserInterface.Reports.ReportViewJPanel;
 
 /**
  *
@@ -26,6 +27,10 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
     javax.swing.JPanel CardSequencePanel;
     Business business;
     SalesPersonProfile salesperson;
+    private ReportViewJPanel reports;
+    private ProcessOrder orderPanel;
+    private CustomerProfile orderCustomer;
+    private ManageSalesPersonOrders historyPanel;
 
     /**
      * Creates new form UnitRiskWorkArea
@@ -35,11 +40,21 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
      */
 
     public SalesPersonWorkAreaJPanel(Business b, SalesPersonProfile spp, JPanel clp) {
+        this(b, spp, clp, null);
+    }
+
+    public SalesPersonWorkAreaJPanel(Business b, SalesPersonProfile spp, JPanel clp, ReportViewJPanel reports) {
+        this.reports = reports;
+        setName("Sales");
 
         business = b;
         this.CardSequencePanel = clp;
         salesperson = spp;
         initComponents();
+        jButton9.setEnabled(false);
+        jButton9.setToolTipText("Instructor placeholder; no profile screen is provided.");
+        jButton8.setEnabled(false);
+        jButton8.setToolTipText("Instructor placeholder; no commission screen is provided.");
 
     }
 
@@ -183,10 +198,18 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
         if (customername.isEmpty()) return;
         CustomerProfile selectedcustomer = business.getCustomerDirectory().findCustomer(customername);
 
-        ProcessOrder aos = new ProcessOrder(business, selectedcustomer ,salesperson, CardSequencePanel);
-
-        CardSequencePanel.add("ManageVulns", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (selectedcustomer == null) {
+            return;
+        }
+        if (orderPanel == null || orderPanel.getParent() != CardSequencePanel || orderCustomer != selectedcustomer) {
+            if (orderPanel != null) {
+                CardSequencePanel.remove(orderPanel);
+            }
+            orderPanel = new ProcessOrder(business, selectedcustomer, salesperson, CardSequencePanel, this);
+            orderCustomer = selectedcustomer;
+            CardSequencePanel.add(orderPanel.getName(), orderPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, orderPanel.getName());
 
     }//GEN-LAST:event_jButton4IdentifyResourceAssetsActionPerformed
 
@@ -204,10 +227,11 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
         // TODO add your handling code here:
 
-        ManageSalesPersonOrders iet = new ManageSalesPersonOrders(business, CardSequencePanel);
-
-        CardSequencePanel.add("FindResourceAsset", iet);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (historyPanel == null || historyPanel.getParent() != CardSequencePanel) {
+            historyPanel = new ManageSalesPersonOrders(business, CardSequencePanel, this);
+            CardSequencePanel.add(historyPanel.getName(), historyPanel);
+        }
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, historyPanel.getName());
 
     }//GEN-LAST:event_jButton10ActionPerformed
 
@@ -222,13 +246,10 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
 }//GEN-LAST:event_jButton8ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
-
-        CardSequencePanel.removeAll();
-//        ManageIncidents aos = new  ManageIncidents(businessunit, CardSequencePanel);
-        // aos.setAgenda(businessunit.getRiskManagementAgenda());
-//        CardSequencePanel.add("RiskAgendaObjectives", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        if (reports != null) {
+            reports.setReturnPanel(this);
+            ((java.awt.CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "Reports");
+        }
 }//GEN-LAST:event_jButton11ActionPerformed
 
 
