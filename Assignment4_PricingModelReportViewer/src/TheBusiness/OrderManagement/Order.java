@@ -40,6 +40,12 @@ public class Order {
         salesperson.addSalesOrder(this);  
     }
     public OrderItem newOrderItem(Product p, int actualprice, int q) {
+        if (p == null || q <= 0 || actualprice < 0) {
+            throw new IllegalArgumentException("Select a product, a positive quantity and a nonnegative price.");
+        }
+        if (orderitems.size() >= 10) {
+            throw new IllegalArgumentException("An order may contain at most 10 items.");
+        }
         OrderItem oi = new OrderItem(p, actualprice, q);
         orderitems.add(oi);
         return oi;
@@ -87,4 +93,16 @@ public void CancelOrder(){
 public void Submit(){
     status = "Submitted";
 }
+    public ArrayList<OrderItem> getOrderItems() {
+        return orderitems;
+    }
+
+    public CustomerProfile getCustomer() {
+        return customer;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
 }

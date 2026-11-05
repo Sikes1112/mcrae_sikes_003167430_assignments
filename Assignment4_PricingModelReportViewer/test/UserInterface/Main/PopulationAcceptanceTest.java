@@ -1,0 +1,248 @@
+package UserInterface.Main;
+
+import TheBusiness.Business.Business;
+import TheBusiness.CustomerManagement.CustomerProfile;
+import TheBusiness.OrderManagement.Order;
+import TheBusiness.OrderManagement.OrderItem;
+import TheBusiness.ProductManagement.Product;
+import TheBusiness.Supplier.Supplier;
+import java.util.ArrayList;
+
+/** Focused, main-based checks; no testing framework or GUI is required. */
+public class PopulationAcceptanceTest {
+
+    public static void main(String[] args) {
+        Business first = ConfigureABusiness.initialize();
+        verifyPopulation(first);
+        verifySamples(first);
+        String original = describe(first);
+        Business second = ConfigureABusiness.initialize();
+        verifyPopulation(second);
+        check(original.equals(describe(second)), "Fresh initialization must be reproducible");
+        check(original.equals(describe(first)), "Reinitialization must leave the first business intact");
+        verifySeparateGraphs(first, second);
+        verifyRejectedItems();
+        System.out.println("PASS: counts, references, pricing, sample totals, determinism and rejection checks");
+    }
+
+    private static void verifyPopulation(Business business) {
+        ArrayList<Supplier> suppliers = business.getSupplierDirectory().getSuplierList();
+        ArrayList<CustomerProfile> customers = business.getCustomerDirectory().getCustomerList();
+        ArrayList<Product> products = new ArrayList<>();
+        ArrayList<String> names = new ArrayList<>();
+        ArrayList<Supplier> seenSuppliers = new ArrayList<>();
+        int populatedCatalogs = 0;
+        for (int s = 0; s < suppliers.size(); s++) {
+            Supplier supplier = suppliers.get(s);
+            check(!seenSuppliers.contains(supplier), "Duplicate supplier reference");
+            seenSuppliers.add(supplier);
+            check(!names.contains(supplier.getName()), "Duplicate supplier name");
+            names.add(supplier.getName());
+            int count = supplier.getProductCatalog().getProductList().size();
+            check(count == (s < 30 ? 50 : 0), "Incorrect catalog size");
+            if (count > 0) {
+                populatedCatalogs++;
+            }
+            for (Product product : supplier.getProductCatalog().getProductList()) {
+                check(!products.contains(product), "Product reused across catalogs");
+                check(!names.contains(product.toString()), "Duplicate product name");
+                names.add(product.toString());
+                products.add(product);
+                check(product.getFloorPrice() >= 0
+                        && product.getFloorPrice() <= product.getTargetPrice()
+                        && product.getTargetPrice() <= product.getCeilingPrice(), "Invalid price range");
+            }
+        }
+        check(suppliers.size() == 50 && populatedCatalogs == 30 && products.size() == 1500,
+                "Supplier/product counts");
+        check(customers.size() == 300, "Customer count");
+        ArrayList<CustomerProfile> seenCustomers = new ArrayList<>();
+        ArrayList<Order> seenOrders = new ArrayList<>();
+        ArrayList<OrderItem> seenItems = new ArrayList<>();
+        long[] productSales = new long[products.size()];
+        long totalSales = 0;
+        int minimumQuantity = Integer.MAX_VALUE;
+        int maximumQuantity = 0;
+        int minimumTarget = Integer.MAX_VALUE;
+        int maximumTarget = 0;
+        long minimumSpending = Long.MAX_VALUE;
+        long maximumSpending = 0;
+        boolean below = false;
+        boolean at = false;
+        boolean above = false;
+        for (CustomerProfile customer : customers) {
+            check(!seenCustomers.contains(customer), "Duplicate customer reference");
+            seenCustomers.add(customer);
+            check(!names.contains(customer.toString()), "Duplicate customer name");
+            names.add(customer.toString());
+            check(business.getPersonDirectory().findPerson(customer.getCustomerId()) == customer.getPerson(),
+                    "Customer must reference its registered Person");
+            check(customer.getOrders().size() >= 1 && customer.getOrders().size() <= 3,
+                    "Customer must own 1-3 orders");
+            long customerSales = 0;
+            for (Order order : customer.getOrders()) {
+                check(order.getCustomer() == customer, "Wrong customer on order");
+                check(!seenOrders.contains(order), "Order reused/registered twice");
+                seenOrders.add(order);
+                check(business.getMasterOrderList().getOrders().contains(order), "Missing master order");
+                check("Submitted".equals(order.getStatus()), "Order must be submitted");
+                check(order.getOrderItems().size() >= 1 && order.getOrderItems().size() <= 10,
+                        "Order must contain 1-10 lines");
+                long orderSales = 0;
+                for (OrderItem item : order.getOrderItems()) {
+                    check(!seenItems.contains(item), "Order item reused across orders");
+                    seenItems.add(item);
+                    Product product = item.getSelectedProduct();
+                    int productIndex = products.indexOf(product);
+                    check(productIndex >= 0, "Order item must reference a catalog-owned product");
+                    check(item.getQuantity() >= 1 && item.getQuantity() <= 5, "Invalid quantity");
+                    check(item.getActualPrice() >= product.getFloorPrice()
+                            && item.getActualPrice() <= product.getCeilingPrice(), "Selling price outside bounds");
+                    // Calculate from stored unit price and quantity, independently of model total methods.
+                    long expected = (long) item.getActualPrice() * item.getQuantity();
+                    check(item.getOrderItemTotal() == expected, "Incorrect line total");
+                    orderSales += expected;
+                    productSales[productIndex] += expected;
+                    minimumQuantity = Math.min(minimumQuantity, item.getQuantity());
+                    maximumQuantity = Math.max(maximumQuantity, item.getQuantity());
+                    minimumTarget = Math.min(minimumTarget, product.getTargetPrice());
+                    maximumTarget = Math.max(maximumTarget, product.getTargetPrice());
+                    below |= item.getActualPrice() < product.getTargetPrice();
+                    at |= item.getActualPrice() == product.getTargetPrice();
+                    above |= item.getActualPrice() > product.getTargetPrice();
+                }
+                check(orderSales == order.getOrderTotal(), "Incorrect order total");
+                customerSales += orderSales;
+            }
+            totalSales += customerSales;
+            minimumSpending = Math.min(minimumSpending, customerSales);
+            maximumSpending = Math.max(maximumSpending, customerSales);
+        }
+        check(seenOrders.size() == 600 && seenItems.size() == 3300, "Order/line counts");
+        check(business.getMasterOrderList().getOrders().size() == seenOrders.size(), "Master count mismatch");
+        ArrayList<Order> masterSeen = new ArrayList<>();
+        for (Order order : business.getMasterOrderList().getOrders()) {
+            check(seenOrders.contains(order) && !masterSeen.contains(order), "Orphan/duplicate master order");
+            masterSeen.add(order);
+        }
+        for (int p = 0; p < products.size(); p++) {
+            check(productSales[p] == products.get(p).getSalesVolume(), "Product history registration mismatch");
+        }
+        for (int s = 0; s < 30; s++) {
+            long supplierSales = 0;
+            for (Product product : suppliers.get(s).getProductCatalog().getProductList()) {
+                supplierSales += productSales[products.indexOf(product)];
+            }
+            check(supplierSales > 0, "Every product-bearing supplier needs sales");
+        }
+        check(minimumQuantity == 1 && maximumQuantity == 5 && minimumTarget < maximumTarget
+                && minimumSpending < maximumSpending && below && at && above, "Insufficient sample variation");
+        check(totalSales == business.getSalesVolume() && totalSales <= Integer.MAX_VALUE, "Business total mismatch");
+        check(business.getUserAccountDirectory().AuthenticateUser("Sales", "XXXX") != null
+                && business.getUserAccountDirectory().AuthenticateUser("Marketing", "XXXX") != null,
+                "Existing login accounts must remain usable");
+        System.out.println("Population: 1 Business, 50 suppliers, 30 x 50 products, 300 customers, "
+                + seenOrders.size() + " submitted orders, " + seenItems.size() + " lines; sales=" + totalSales);
+    }
+
+    private static void verifySamples(Business business) {
+        ArrayList<CustomerProfile> customers = business.getCustomerDirectory().getCustomerList();
+        Order firstOrder = customers.get(0).getOrders().get(0);
+        OrderItem firstItem = firstOrder.getOrderItems().get(0);
+        check(firstItem.getSelectedProduct() == business.getSupplierDirectory().getSuplierList()
+                .get(0).getProductCatalog().getProductList().get(0), "First product reference");
+        check(firstItem.getSelectedProduct().getTargetPrice() == 100
+                && firstItem.getActualPrice() == 90 && firstItem.getQuantity() == 1
+                && firstItem.getOrderItemTotal() == 90 && firstOrder.getOrderTotal() == 90, "First known sale");
+        // Customer 002: order 1 is 124*2 + 170*3 = 758.
+        // Order 2 is 166*4 + 182*5 + 228*1 + 174*2 + 190*3 = 2720.
+        check(customers.get(1).getOrders().get(0).getOrderTotal() == 758, "Known two-line order total");
+        check(customers.get(1).getOrders().get(1).getOrderTotal() == 2720, "Known five-line order total");
+        System.out.println("Independent sample order totals: 90, 758, 2720");
+    }
+
+    private static String describe(Business business) {
+        StringBuilder result = new StringBuilder();
+        for (Supplier supplier : business.getSupplierDirectory().getSuplierList()) {
+            result.append(supplier.getName()).append('\n');
+            for (Product product : supplier.getProductCatalog().getProductList()) {
+                result.append(product).append(':').append(product.getFloorPrice()).append(':')
+                        .append(product.getTargetPrice()).append(':').append(product.getCeilingPrice())
+                        .append(':').append(product.getSalesVolume()).append('\n');
+            }
+        }
+        for (CustomerProfile customer : business.getCustomerDirectory().getCustomerList()) {
+            result.append(customer).append('\n');
+            for (Order order : customer.getOrders()) {
+                result.append(order.getStatus()).append(':').append(order.getOrderTotal()).append('\n');
+                for (OrderItem item : order.getOrderItems()) {
+                    result.append(item.getSelectedProduct()).append(':').append(item.getActualPrice())
+                            .append(':').append(item.getQuantity()).append('\n');
+                }
+            }
+        }
+        return result.toString();
+    }
+
+    private static void verifySeparateGraphs(Business first, Business second) {
+        check(first != second && first.getSupplierDirectory() != second.getSupplierDirectory()
+                && first.getCustomerDirectory() != second.getCustomerDirectory()
+                && first.getMasterOrderList() != second.getMasterOrderList(), "Shared business/directories");
+        for (int s = 0; s < 50; s++) {
+            Supplier a = first.getSupplierDirectory().getSuplierList().get(s);
+            Supplier b = second.getSupplierDirectory().getSuplierList().get(s);
+            check(a != b && a.getProductCatalog() != b.getProductCatalog(), "Shared supplier/catalog");
+            for (Product product : a.getProductCatalog().getProductList()) {
+                check(!b.getProductCatalog().getProductList().contains(product), "Shared product");
+            }
+        }
+        for (CustomerProfile a : first.getCustomerDirectory().getCustomerList()) {
+            check(!second.getCustomerDirectory().getCustomerList().contains(a), "Shared customer");
+            check(second.getPersonDirectory().findPerson(a.getCustomerId()) != a.getPerson(), "Shared Person");
+            for (Order order : a.getOrders()) {
+                check(!second.getMasterOrderList().getOrders().contains(order), "Shared order");
+            }
+        }
+        // Each item points only to its own graph's products (also checked by verifyPopulation).
+    }
+
+    private static void verifyRejectedItems() {
+        Business fixture = new Business("Validation fixture");
+        CustomerProfile customer = fixture.getCustomerDirectory().newCustomerProfile(
+                fixture.getPersonDirectory().newPerson("Fixture customer"));
+        Product product = fixture.getSupplierDirectory().newSupplier("Fixture supplier")
+                .getProductCatalog().newProduct("Fixture product", 0, 100, 50);
+        Order order = fixture.getMasterOrderList().newOrder(customer);
+        expectRejected(order, null, 50, 1, product);
+        expectRejected(order, product, 50, 0, product);
+        expectRejected(order, product, 50, -1, product);
+        expectRejected(order, product, -1, 1, product);
+        order.newOrderItem(product, 0, 1); // A genuine zero-price purchase is allowed.
+        for (int i = 1; i < 10; i++) {
+            order.newOrderItem(product, 50, 2);
+        }
+        check(order.getOrderItems().size() == 10 && order.getOrderTotal() == 900, "Ten valid lines");
+        expectRejected(order, product, 50, 1, product);
+        check(product.getSalesVolume() == 900, "Rejected lines must not register product sales");
+    }
+
+    private static void expectRejected(Order order, Product candidate, int price, int quantity, Product product) {
+        int count = order.getOrderItems().size();
+        int sales = product.getSalesVolume();
+        boolean rejected = false;
+        try {
+            order.newOrderItem(candidate, price, quantity);
+        } catch (IllegalArgumentException ex) {
+            rejected = true;
+        }
+        check(rejected, "Invalid/eleventh line was accepted");
+        check(order.getOrderItems().size() == count && product.getSalesVolume() == sales,
+                "Rejected addition changed order or product history");
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
+        }
+    }
+}

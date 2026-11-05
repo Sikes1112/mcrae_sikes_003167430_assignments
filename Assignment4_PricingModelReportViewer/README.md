@@ -2,7 +2,7 @@
 
 ## Batch 1 foundation
 
-This self-contained NetBeans Ant project copies the instructor-provided RangePricingApplication CodeExample. Packages, model/sample-data logic, Java sources and Swing forms are preserved. The configured main class is UserInterface.Main.PricingMainFrame, the existing Swing login window. Required Assignment 4 data population and reporting are later batches and are not implemented here. The instructor's existing sample-order reference defect is unchanged.
+This self-contained NetBeans Ant project copies the instructor-provided RangePricingApplication CodeExample. Packages, model/sample-data logic, Java sources and Swing forms are preserved. The configured main class is UserInterface.Main.PricingMainFrame, the existing Swing login window. At the Batch 1 checkpoint, required Assignment 4 population and reporting were not implemented, and the instructor's sample-order reference defect was unchanged. Batch 2 population is described below.
 
 ## Open, build and run
 
@@ -23,3 +23,22 @@ See this project’s AGENTS.md for the authoritative INFO 5100 coding and batch 
 - Built manifest selects UserInterface.Main.PricingMainFrame and distributes AbsoluteLayout.jar.
 - A direct shell GUI launch aborted in native macOS AWT application registration. Finder subsequently launched a native process named PricingMainFrame from the built JAR. The UI automation tool could not attach to this Java app, so visual interaction and NetBeans Designer/Run remain unverified and require manual review. No GUI changes were made to work around that environment limitation.
 - Sample data and all application Java/form files are unchanged. Only the configured main.class differs from the copied public project configuration.
+
+## Batch 2 population and checks
+
+The active `UserInterface.Main.ConfigureABusiness.initialize()` now creates one fresh Business per call: 50 suppliers, the first 30 with 50 products each (1,500 total), and 300 customers with 1–3 orders each. Deterministic loops produce 600 Submitted orders and 3,300 lines, with 1–10 lines per order. Products retain floor/target/ceiling prices; each sale uses its own actual unit price and quantity. Existing Sales/Marketing login accounts remain available. The separate `TheBusiness.ConfigureABusiness` demo is unchanged and is not the startup initializer.
+
+The active initializer uses the Order returned by the master directory for each customer's lines, replacing the old wrong-order sample references. Calling it again returns a separate graph rather than appending records to the first Business. No report functionality has been implemented.
+
+`test/UserInterface/Main/PopulationAcceptanceTest.java` is a main-based Java harness without extra dependencies. From this project folder, compile and run in temporary output directories:
+
+```sh
+a4_check_dir=$(mktemp -d)
+mkdir "$a4_check_dir/classes" "$a4_check_dir/tests"
+rg --files src -g '*.java' > "$a4_check_dir/sources.txt"
+javac --release 8 -proc:none -cp lib/absolutelayout/AbsoluteLayout.jar -d "$a4_check_dir/classes" @"$a4_check_dir/sources.txt"
+javac --release 8 -proc:none -cp "$a4_check_dir/classes:lib/absolutelayout/AbsoluteLayout.jar" -d "$a4_check_dir/tests" test/UserInterface/Main/PopulationAcceptanceTest.java
+java -Djava.awt.headless=true -cp "$a4_check_dir/classes:$a4_check_dir/tests:lib/absolutelayout/AbsoluteLayout.jar" UserInterface.Main.PopulationAcceptanceTest
+```
+
+Batch 2 verification passed: clean Ant jar build in an isolated copy, Java 8 API compilation, all population/reference/pricing/repeat-initialization checks, and rejected-line checks. Independently calculated sample order totals are 90, 758 and 2,720; generated actual sales total 2,916,400. All 11 form XML/pairs/handlers and required library CRCs passed. AGENTS.md, forms, startup configuration and libraries are unchanged. Existing compiler warnings remain. Native NetBeans Designer and interactive GUI checks remain pending; headless model checks do not establish them.

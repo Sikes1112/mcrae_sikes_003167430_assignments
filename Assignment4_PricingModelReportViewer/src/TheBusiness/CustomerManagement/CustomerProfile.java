@@ -88,4 +88,8 @@ public class CustomerProfile extends Profile {
         return person;
     }
 
+    public ArrayList<Order> getOrders() {
+        return orders;
+    }
+
 }
