@@ -5,8 +5,6 @@
  */
 package TheBusiness.CustomerManagement;
 
-import TheBusiness.OrderManagement.Order;
-
 /**
  *
  * @author kal bugrara
@@ -14,8 +12,17 @@ import TheBusiness.OrderManagement.Order;
 public class CustomerSummary {
     CustomerProfile customer;
     int ordertotal;
-    public CustomerSummary(CustomerProfile cp){
-        
+    public CustomerSummary(CustomerProfile cp) {
+        customer = cp;
+        ordertotal = cp.getTotalSales();
+    }
+
+    public String getCustomerName() {
+        return customer.getCustomerId();
+    }
+
+    public int getTotalSales() {
+        return ordertotal;
     }
     
     

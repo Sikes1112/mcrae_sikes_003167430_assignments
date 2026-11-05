@@ -14,10 +14,28 @@ import java.util.ArrayList;
 public class CustomersReport {
     ArrayList<CustomerSummary> customerlist;
     
-    public CustomersReport(){
-        
+    public CustomersReport() {
+        customerlist = new ArrayList<CustomerSummary>();
     }
-    public void addCustomerSummary(CustomerSummary cs){
-        
+
+    public void addCustomerSummary(CustomerSummary cs) {
+        customerlist.add(cs);
+    }
+
+    public ArrayList<CustomerSummary> getCustomerSummaries() {
+        return customerlist;
+    }
+
+    public void sortByTotalSales() {
+        for (int i = 1; i < customerlist.size(); i++) {
+            CustomerSummary current = customerlist.get(i);
+            int j = i - 1;
+            // Shift lower totals only, so ties retain customer directory order.
+            while (j >= 0 && customerlist.get(j).getTotalSales() < current.getTotalSales()) {
+                customerlist.set(j + 1, customerlist.get(j));
+                j--;
+            }
+            customerlist.set(j + 1, current);
+        }
     }
 }

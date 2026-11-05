@@ -50,6 +50,7 @@ public class CustomerDirectory {
             CustomerSummary cs = new CustomerSummary(cp);
             customersreport.addCustomerSummary(cs);
         }
+        customersreport.sortByTotalSales();
         return customersreport; 
     } 
     public ArrayList<CustomerProfile> getCustomerList() {

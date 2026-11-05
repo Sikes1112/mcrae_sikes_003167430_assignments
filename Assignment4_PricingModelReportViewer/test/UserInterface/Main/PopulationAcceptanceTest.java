@@ -2,6 +2,7 @@ package UserInterface.Main;
 
 import TheBusiness.Business.Business;
 import TheBusiness.CustomerManagement.CustomerProfile;
+import TheBusiness.CustomerManagement.CustomerSummary;
 import TheBusiness.OrderManagement.Order;
 import TheBusiness.OrderManagement.OrderItem;
 import TheBusiness.ProductManagement.Product;
@@ -19,6 +20,7 @@ public class PopulationAcceptanceTest {
         verifySamples(first);
         String original = describe(first);
         verifyProductReport(first);
+        verifyCustomerReport(first);
         check(original.equals(describe(first)), "Report generation must not mutate the business");
         Business second = ConfigureABusiness.initialize();
         verifyPopulation(second);
@@ -193,6 +195,52 @@ public class PopulationAcceptanceTest {
         }
         check(seen.size() == catalogProducts.size(), "No catalog product omitted");
         System.out.println("Product report: 1500 unique catalog products; correct suppliers; descending 488..100; stable ties");
+    }
+
+    private static void verifyCustomerReport(Business business) {
+        ArrayList<CustomerProfile> customers = business.getCustomerDirectory().getCustomerList();
+        ArrayList<CustomerProfile> originalOrder = new ArrayList<>(customers);
+        ArrayList<CustomerSummary> rows = business.getCustomerDirectory()
+                .generatCustomerPerformanceReport().getCustomerSummaries();
+        ArrayList<CustomerSummary> repeated = business.getCustomerDirectory()
+                .generatCustomerPerformanceReport().getCustomerSummaries();
+        check(rows.size() == 300, "All 300 customer rows required");
+        ArrayList<CustomerProfile> seen = new ArrayList<>();
+        long sum = 0;
+        int previousTotal = Integer.MAX_VALUE;
+        int previousIndex = -1;
+        for (int r = 0; r < rows.size(); r++) {
+            CustomerSummary row = rows.get(r);
+            CustomerProfile customer = business.getCustomerDirectory().findCustomer(row.getCustomerName());
+            check(customer != null && !seen.contains(customer), "Valid customer, exactly one row");
+            seen.add(customer);
+            long expected = 0;
+            for (Order order : customer.getOrders()) {
+                if ("Submitted".equals(order.getStatus())) {
+                    for (OrderItem item : order.getOrderItems()) {
+                        expected += (long) item.getActualPrice() * item.getQuantity();
+                    }
+                }
+            }
+            check(row.getTotalSales() == expected && row.getTotalSales() >= 0,
+                    "Report total reconciles to actual unit prices and quantities");
+            check(row.getTotalSales() <= previousTotal, "Descending customer sales");
+            int index = originalOrder.indexOf(customer);
+            if (row.getTotalSales() == previousTotal) {
+                check(index > previousIndex, "Sales ties retain customer directory order");
+            }
+            previousTotal = row.getTotalSales();
+            previousIndex = index;
+            sum += row.getTotalSales();
+            check(repeated.get(r).getCustomerName().equals(row.getCustomerName())
+                    && repeated.get(r).getTotalSales() == row.getTotalSales(), "Reproducible customer report");
+        }
+        check(seen.size() == customers.size(), "No customer omitted");
+        for (int i = 0; i < originalOrder.size(); i++) {
+            check(customers.get(i) == originalOrder.get(i), "Customer directory order unchanged");
+        }
+        check(sum == 2916400, "Customer totals must reconcile to independently established population sales");
+        System.out.println("Customer report: 300 unique customers; descending sales; stable ties; total=" + sum);
     }
 
     private static void verifySamples(Business business) {

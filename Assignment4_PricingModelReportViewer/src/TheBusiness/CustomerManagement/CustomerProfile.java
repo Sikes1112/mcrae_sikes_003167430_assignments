@@ -88,6 +88,16 @@ public class CustomerProfile extends Profile {
         return person;
     }
 
+    public int getTotalSales() {
+        int total = 0;
+        for (Order order : orders) {
+            if ("Submitted".equals(order.getStatus())) {
+                total += order.getOrderTotal();
+            }
+        }
+        return total;
+    }
+
     public ArrayList<Order> getOrders() {
         return orders;
     }
