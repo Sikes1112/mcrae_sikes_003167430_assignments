@@ -9,6 +9,8 @@ import TheBusiness.ProductManagement.Product;
 import TheBusiness.ProductManagement.ProductSummary;
 import TheBusiness.ProductManagement.ProductsReport;
 import TheBusiness.Supplier.Supplier;
+import TheBusiness.Supplier.SupplierReport;
+import TheBusiness.Supplier.SupplierSummary;
 import java.util.ArrayList;
 
 /** Focused, main-based checks; no testing framework or GUI is required. */
@@ -21,6 +23,7 @@ public class PopulationAcceptanceTest {
         String original = describe(first);
         verifyProductReport(first);
         verifyCustomerReport(first);
+        verifySupplierReport(first);
         check(original.equals(describe(first)), "Report generation must not mutate the business");
         Business second = ConfigureABusiness.initialize();
         verifyPopulation(second);
@@ -241,6 +244,79 @@ public class PopulationAcceptanceTest {
         }
         check(sum == 2916400, "Customer totals must reconcile to independently established population sales");
         System.out.println("Customer report: 300 unique customers; descending sales; stable ties; total=" + sum);
+    }
+
+    private static void verifySupplierReport(Business business) {
+        ArrayList<Supplier> suppliers = business.getSupplierDirectory().getSuplierList();
+        ArrayList<Supplier> originalOrder = new ArrayList<>(suppliers);
+        long[] expectedSales = new long[suppliers.size()];
+        int[] expectedPurchasers = new int[suppliers.size()];
+        // Inspect each customer line once and locate its unique catalog owner.
+        for (CustomerProfile customer : business.getCustomerDirectory().getCustomerList()) {
+            long[] spending = new long[suppliers.size()];
+            boolean[] purchased = new boolean[suppliers.size()];
+            for (Order order : customer.getOrders()) {
+                if ("Submitted".equals(order.getStatus())) {
+                    for (OrderItem item : order.getOrderItems()) {
+                        int owner = -1;
+                        for (int s = 0; s < suppliers.size(); s++) {
+                            if (suppliers.get(s).getProductCatalog().getProductList()
+                                    .contains(item.getSelectedProduct())) {
+                                check(owner == -1, "A product cannot belong to multiple supplier catalogs");
+                                owner = s;
+                            }
+                        }
+                        check(owner >= 0, "Each submitted line must have a supplier");
+                        spending[owner] += (long) item.getActualPrice() * item.getQuantity();
+                        purchased[owner] = true;
+                    }
+                }
+            }
+            for (int s = 0; s < suppliers.size(); s++) {
+                expectedSales[s] += spending[s];
+                if (purchased[s]) {
+                    expectedPurchasers[s]++;
+                }
+            }
+        }
+        ArrayList<SupplierSummary> rows = new SupplierReport(business).getSupplierSummaries();
+        ArrayList<SupplierSummary> repeated = new SupplierReport(business).getSupplierSummaries();
+        check(rows.size() == 50 && repeated.size() == 50, "All 50 supplier rows required");
+        long total = 0;
+        for (int s = 0; s < suppliers.size(); s++) {
+            SupplierSummary row = rows.get(s);
+            check(suppliers.get(s) == originalOrder.get(s), "Supplier directory unchanged");
+            check(row.getSupplierName().equals(originalOrder.get(s).getName()), "Supplier order/identity");
+            check(row.getTotalSales() == expectedSales[s] && row.getTotalSales() >= 0
+                    && row.getPurchasingCustomerCount() == expectedPurchasers[s], "Sales/purchaser attribution");
+            double loyalty = expectedPurchasers[s] / 300.0;
+            double average = expectedPurchasers[s] == 0 ? 0 : (double) expectedSales[s] / expectedPurchasers[s];
+            check(Math.abs(row.getLoyaltyScore() - loyalty) <= 1e-9, "All 300 customers as loyalty denominator");
+            check(Math.abs(row.getAverageSpendingPerCustomer() - average) <= 1e-9, "Purchaser average denominator");
+            check(row.getLoyaltyScore() >= 0 && row.getLoyaltyScore() <= 1
+                    && row.getTop5SalesScore() >= 0 && row.getTop5SalesScore() <= 1, "Finite valid score ratios");
+            if (s >= 30) {
+                check(row.getTotalSales() == 0 && row.getPurchasingCustomerCount() == 0
+                        && row.getLoyaltyScore() == 0 && row.getAverageSpendingPerCustomer() == 0
+                        && row.getTop5SalesScore() == 0, "All 20 empty suppliers retained with zero values");
+            }
+            SupplierSummary again = repeated.get(s);
+            check(row.getSupplierName().equals(again.getSupplierName())
+                    && row.getTotalSales() == again.getTotalSales()
+                    && row.getPurchasingCustomerCount() == again.getPurchasingCustomerCount()
+                    && row.getLoyaltyScore() == again.getLoyaltyScore()
+                    && row.getAverageSpendingPerCustomer() == again.getAverageSpendingPerCustomer()
+                    && row.getTop5SalesScore() == again.getTop5SalesScore(), "Deterministic supplier summaries");
+            total += row.getTotalSales();
+        }
+        long customerTotal = 0;
+        for (CustomerSummary row : business.getCustomerDirectory()
+                .generatCustomerPerformanceReport().getCustomerSummaries()) {
+            customerTotal += row.getTotalSales();
+        }
+        check(total == 2916400 && total == customerTotal && total == business.getSalesVolume(),
+                "Supplier/customer/global actual sales reconciliation");
+        System.out.println("Supplier report: 50 rows, 20 zero-sales suppliers; supplier/customer/global sales=" + total);
     }
 
     private static void verifySamples(Business business) {
