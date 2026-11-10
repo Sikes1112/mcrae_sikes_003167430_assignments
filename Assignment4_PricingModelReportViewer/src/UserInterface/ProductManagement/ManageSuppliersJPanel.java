@@ -64,27 +64,9 @@ public class ManageSuppliersJPanel extends javax.swing.JPanel {
         }
         for (Supplier s : supplierlist) {
             SuppliersComboBox.addItem(s.toString());
-            SuppliersComboBox.setSelectedIndex(0);
-
-            String suppliername = (String) SuppliersComboBox.getSelectedItem();
-
-            selectedsupplier = business.getSupplierDirectory().findSupplier(suppliername);
-
-            ProductCatalog pc = selectedsupplier.getProductCatalog();
-
-            for (Product pt : pc.getProductList()) {
-
-                Object[] row = new Object[5];
-                row[0] = pt;
-                row[1] = pt.getFloorPrice();
-                row[2] = pt.getCeilingPrice();
-                row[3] = pt.getTargetPrice();
-//                row[1] = pt.getPerformanceMeasure();
-//               row[2] = la.getName();
-                ((DefaultTableModel) SupplierCatalogTable.getModel()).addRow(row);
-            }
-
         }
+        SuppliersComboBox.setSelectedIndex(0);
+        refreshTable();
     }
 
     public void refreshTable() {

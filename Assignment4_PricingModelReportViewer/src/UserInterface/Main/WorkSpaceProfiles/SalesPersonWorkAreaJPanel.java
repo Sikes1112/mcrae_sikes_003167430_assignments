@@ -16,6 +16,7 @@ import TheBusiness.SalesManagement.SalesPersonProfile;
 import UserInterface.Main.WorkSpaceProfiles.OrderManagement.ManageSalesPersonOrders;
 import UserInterface.Main.WorkSpaceProfiles.OrderManagement.ProcessOrder;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 import UserInterface.Reports.ReportViewJPanel;
 
 /**
@@ -51,9 +52,7 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
         this.CardSequencePanel = clp;
         salesperson = spp;
         initComponents();
-        jButton9.setEnabled(false);
         jButton9.setToolTipText("Instructor placeholder; no profile screen is provided.");
-        jButton8.setEnabled(false);
         jButton8.setToolTipText("Instructor placeholder; no commission screen is provided.");
 
     }
@@ -214,15 +213,10 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton4IdentifyResourceAssetsActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
-        // TODO add your handling code here:
-
-
-//        ManageVulns aos = new  ManageVulns(businessunit, CardSequencePanel);
-        // aos.setAgenda(businessunit.getRiskManagementAgenda());
-//        CardSequencePanel.add("ManageVulns", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
-}//GEN-LAST:event_jButton9ActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "Profile management is not implemented in the supplied instructor project.",
+                "Manage Profile", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
         // TODO add your handling code here:
@@ -236,14 +230,10 @@ public class SalesPersonWorkAreaJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
-        // TODO add your handling code here:
-
-        CardSequencePanel.removeAll();
-        //      ViewBusinessUnitRiskProfile drpd= new ViewBusinessUnitRiskProfile(businessunit, CardSequencePanel);
-//        ManageHazards drpd = new ManageHazards(businessunit, CardSequencePanel);
-//        CardSequencePanel.add("ManageRiskProfiles", drpd);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-}//GEN-LAST:event_jButton8ActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "Commission review is not implemented in the supplied instructor project.",
+                "Review Commission", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_jButton8ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         if (reports != null) {

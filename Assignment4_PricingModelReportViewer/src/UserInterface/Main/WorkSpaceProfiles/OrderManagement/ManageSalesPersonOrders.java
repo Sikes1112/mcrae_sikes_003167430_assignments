@@ -40,7 +40,6 @@ public class ManageSalesPersonOrders extends javax.swing.JPanel {
         CardSequencePanel = jp;
         this.business = bz;
         initComponents();
-        Next.setEnabled(false);
         Next.setToolTipText("Instructor placeholder; no next screen is provided.");
  
 
@@ -136,9 +135,9 @@ public class ManageSalesPersonOrders extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
-        // TODO add your handling code here:
-        
- 
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Order details are not implemented in this instructor screen. Use << Back to return to Sales.",
+                "Order Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_NextActionPerformed
 
     private void SupplierCatalogTableMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SupplierCatalogTableMousePressed

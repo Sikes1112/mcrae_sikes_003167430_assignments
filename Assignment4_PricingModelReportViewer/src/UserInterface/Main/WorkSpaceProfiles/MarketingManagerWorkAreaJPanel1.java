@@ -14,6 +14,7 @@ import TheBusiness.Business.Business;
 import UserInterface.ManageTheBusiness.ManageTheBusinessJPanel;
 import UserInterface.ProductManagement.ManageSuppliersJPanel;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 import UserInterface.Reports.ReportViewJPanel;
 
 /**
@@ -43,7 +44,6 @@ public class MarketingManagerWorkAreaJPanel1 extends javax.swing.JPanel {
         business = b;
         this.CardSequencePanel = clp;
         initComponents();
-        jButton6.setEnabled(false);
         jButton6.setToolTipText("Instructor placeholder; no price-management screen is provided.");
 
     }
@@ -182,14 +182,10 @@ public class MarketingManagerWorkAreaJPanel1 extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton6IdentifyEventsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6IdentifyEventsActionPerformed
-        // TODO add your handling code here:
-        CardSequencePanel.removeAll();
-        //    IdentifyEventTypes iet= new IdentifyEventTypes(businessunit, CardSequencePanel);
-
-        //    CardSequencePanel.add("IdentifyEventTypes", iet);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-        //((java.awt.CardLayout)CardSequencePanel.getLayout()).show(CardSequencePanel, "IdentifyEventTypes");
-}//GEN-LAST:event_jButton6IdentifyEventsActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "Price management is not implemented in the supplied instructor project.",
+                "Manage Prices", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_jButton6IdentifyEventsActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         if (reports != null) {

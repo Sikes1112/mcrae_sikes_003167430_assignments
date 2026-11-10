@@ -48,8 +48,8 @@ public class NavigationAcceptanceTest {
                 JPanel unrelated = new JPanel(); unrelated.setName("Unrelated"); cards.add("Unrelated", unrelated);
 
                 show(cards, "Sales");
-                check(!button(sales, "Manage Profile").isEnabled() && !button(sales, "Review Comission").isEnabled(),
-                        "Dead-end placeholders cannot blank/cycle the card area");
+                check(button(sales, "Manage Profile").isEnabled() && button(sales, "Review Comission").isEnabled(),
+                        "Placeholder controls are available for informational feedback");
                 textField(sales).setText("Missing customer");
                 button(sales, "Serve Customers").doClick(0);
                 check(visible(cards) == sales, "Unknown customer leaves the parent visible");
@@ -74,7 +74,7 @@ public class NavigationAcceptanceTest {
                 }
                 button(sales, "Review Order Status History").doClick(0);
                 JPanel history = visible(cards);
-                check(history.getName().equals("SalesOrders") && !button(history, "Next >>").isEnabled(), "History/placeholder Next");
+                check(history.getName().equals("SalesOrders") && button(history, "Next >>").isEnabled(), "History/placeholder Next feedback is available");
                 show(cards, "Sales"); button(sales, "Review Order Status History").doClick(0);
                 check(visible(cards) == history, "Reuse open history panel");
                 button(history, "<< Back").doClick(0);
@@ -84,7 +84,7 @@ public class NavigationAcceptanceTest {
                 back.doClick(0); check(visible(cards) == sales, "Reports Back returns to Sales");
 
                 show(cards, "Marketing");
-                check(!button(marketing, "Manage Prices").isEnabled(), "Missing price screen is disabled");
+                check(button(marketing, "Manage Prices").isEnabled(), "Price placeholder feedback is available");
                 render(marketing, args, "marketing-workarea");
                 for (int repeat = 0; repeat < 2; repeat++) {
                     button(marketing, "Manage Markets").doClick(0);

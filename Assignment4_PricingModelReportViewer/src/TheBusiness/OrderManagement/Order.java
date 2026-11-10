@@ -101,6 +101,10 @@ public void Submit(){
         return customer;
     }
 
+    public SalesPersonProfile getSalesPerson() {
+        return salesperson;
+    }
+
     public String getStatus() {
         return status;
     }

@@ -52,7 +52,16 @@ public class ProcessOrder extends javax.swing.JPanel {
         salesperson = spp;
         salesPersonTextField.setText(salesperson.getPerson().toString());
         customerTextField.setText(customer.getCustomerId());
+        // Resume only this customer's draft belonging to the current salesperson.
+        for (Order order : customer.getOrders()) {
+            if (order.getSalesPerson() == salesperson
+                    && (order.getStatus() == null || "in process".equals(order.getStatus()))) {
+                currentOrder = order;
+                break;
+            }
+        }
         initializeTable();
+        refreshOrderItemsTable();
 
     }
 
@@ -73,23 +82,8 @@ public class ProcessOrder extends javax.swing.JPanel {
             
             SuppliersComboBox.addItem(s.toString());
         }
-            SuppliersComboBox.setSelectedIndex(0);
-            String suppliername = (String) SuppliersComboBox.getSelectedItem();
-            selectedsupplier = business.getSupplierDirectory().findSupplier(suppliername);
-            ProductCatalog pc = selectedsupplier.getProductCatalog();
-            
-            for (Product pt : pc.getProductList()) {
-
-                Object[] row = new Object[5]; //Object[] means an arry of 5 elements
-                row[0] = pt;
-                row[1] = pt.getFloorPrice();
-                row[2] = pt.getCeilingPrice();
-                row[3] = pt.getTargetPrice();
-
-                ((DefaultTableModel) SupplierCatalogTable.getModel()).addRow(row);
-            }
-
-        
+        SuppliersComboBox.setSelectedIndex(0);
+        refreshSupplierProductCatalogTable();
     }
 
     public void cleanUpCombobox() {
@@ -115,6 +109,23 @@ public class ProcessOrder extends javax.swing.JPanel {
         int i;
         for (i = rc - 1; i >= 0; i--) {
             ((DefaultTableModel) OrderItemsTable.getModel()).removeRow(i);
+        }
+    }
+
+    private void refreshOrderItemsTable() {
+        cleanUpItemsTable();
+        if (currentOrder == null) return;
+        for (OrderItem item : currentOrder.getOrderItems()) {
+            Object[] row = new Object[4];
+            row[0] = String.valueOf(item.getSelectedProduct());
+            row[1] = String.valueOf(item.getActualPrice());
+            row[2] = String.valueOf(item.getQuantity());
+            row[3] = String.valueOf(item.getOrderItemTotal());
+            ((DefaultTableModel) OrderItemsTable.getModel()).addRow(row);
+        }
+        if (currentOrder.getOrderItems().size() >= 10) {
+            jButton1.setEnabled(false);
+            jButton1.setToolTipText("The ten-item limit has been reached. Submit or cancel this order.");
         }
     }
 
@@ -450,21 +461,13 @@ public class ProcessOrder extends javax.swing.JPanel {
         }
         selectedproduct = (Product) SupplierCatalogTable.getValueAt(selectedrow, 0);
         if (selectedproduct == null) return;
+        if (currentOrder != null && currentOrder.getOrderItems().size() >= 10) return;
         
         if (currentOrder == null) {
             currentOrder = business.getMasterOrderList().newOrder(customer, salesperson);
         }
-        OrderItem item = currentOrder.newOrderItem(selectedproduct, 1000, 1);
-            Object[] row = new Object[5];
-
-            row[0] = String.valueOf(item.getSelectedProduct());
-            row[1] = String.valueOf(item.getActualPrice());
-            row[2] = String.valueOf(item.getQuantity());
-            row[3] = String.valueOf(item.getOrderItemTotal());
-
-            ((DefaultTableModel) OrderItemsTable.getModel()).addRow(row);
- 
-            
+        currentOrder.newOrderItem(selectedproduct, 1000, 1);
+        refreshOrderItemsTable();
 
     }//GEN-LAST:event_AddProductItemActionPerformed
 
